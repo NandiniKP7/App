@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560">
+<rect x="0" y="0" width="1280" height="560" fill="#0e3441" />
+<text x="640" y="165" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="bold" fill="#e3f5ed" text-anchor="middle">❖ LearnBuddy</text>
+<text x="640" y="214" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#bcd6da" text-anchor="middle">Learn · Practice · Improve</text>
+<text x="640" y="264" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="white" text-anchor="middle">HTML</text>
+<text x="640" y="292" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="white" text-anchor="middle">CSS</text>
+<text x="640" y="320" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="white" text-anchor="middle">Angular</text>
+<rect x="545" y="348" width="190" height="44" rx="3" fill="#15965f" />
+<text x="640" y="376" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="white" text-anchor="middle">Start learning</text>
+<text x="640" y="436" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#bcd6da" text-anchor="middle">Built with <tspan fill="#e3f5ed" text-decoration="underline">Angular</tspan></text>
+<rect x="20" y="20" width="274" height="20" rx="4" fill="#f0a500" /><text x="28" y="34" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#10243a" text-anchor="start">app.html · .landing (the whole screen)</text>
+<rect x="20" y="46" width="226" height="20" rx="4" fill="#f0a500" /><text x="28" y="60" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#10243a" text-anchor="start">no white border · no scroll bar</text>
+<rect x="860" y="138" width="240" height="20" rx="4" fill="#f0a500" /><text x="868" y="152" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#10243a" text-anchor="start">h1 · .landing h1 · 48px · #e3f5ed</text>
+<rect x="860" y="196" width="179" height="20" rx="4" fill="#f0a500" /><text x="868" y="210" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#10243a" text-anchor="start">p · .landing p · #bcd6da</text>
+<rect x="860" y="244" width="247" height="20" rx="4" fill="#f0a500" /><text x="868" y="258" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#10243a" text-anchor="start">ul + li x3 · no bullets · centered</text>
+<rect x="860" y="358" width="213" height="20" rx="4" fill="#f0a500" /><text x="868" y="372" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#10243a" text-anchor="start">button · #15965f · white text</text>
+<rect x="860" y="418" width="192" height="20" rx="4" fill="#f0a500" /><text x="868" y="432" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#10243a" text-anchor="start">a href=https://angular.dev</text>
+</svg>
