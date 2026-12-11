@@ -1,11 +1,34 @@
-<div class="landing">
-  <h1>❖ LearnBuddy</h1>
-  <p>Learn · Practice · Improve</p>
-  <ul>
-    <li>HTML</li>
-    <li>CSS</li>
-    <li>Angular</li>
-  </ul>
-  <button>Start learning</button>
-  <p>Built with <a href="https://angular.dev">Angular</a></p>
+<!-- shell is the outer box that holds sidebar and main side by side -->
+<div class="shell">
+  <!-- aside is a tag for side content, it only names the region -->
+  <aside class="sidebar">
+    <div class="brand">❖ LearnBuddy</div>
+    <!-- nav is a group of navigation links -->
+    <nav>
+      <!-- ul is an unordered list, each item inside it is an li -->
+      <ul>
+        <li>Dashboard</li>
+        <li>My Learning</li>
+        <li>Calendar</li>
+        <li>My Diary</li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- main is the main content of the page, used only once -->
+  <main class="main">
+    <!-- hero is the teal card inside the main area -->
+    <div class="hero">
+      <h1>❖ LearnBuddy</h1>
+      <p>Learn · Practice · Improve</p>
+      <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>Angular</li>
+      </ul>
+      <button>Start learning</button>
+      <!-- a tag gives the link, href holds the address -->
+      <p>Built with <a href="https://angular.dev">Angular</a></p>
+    </div>
+  </main>
 </div>

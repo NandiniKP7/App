@@ -1,37 +1,79 @@
-.landing {
-  background: #0e3441;
-  color: white;
-  min-height: 100vh;
-  text-align: center;
-  padding-top: 80px;
-  box-sizing: border-box;
+.shell {
+  display: flex; /* puts sidebar and main side by side */
+  min-height: 100vh; /* at least as tall as the window */
 }
 
-.landing h1 {
+.sidebar {
+  width: 220px; /* fixed width */
+  flex-shrink: 0; /* stops the sidebar from shrinking in a narrow window */
+  background: #0e3441;
+  color: white;
+  padding: 24px 16px; /* 24px top and bottom, 16px left and right */
+  box-sizing: border-box; /* padding stays inside the 220px */
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: bold;
+  color: #e3f5ed;
+  margin-bottom: 32px; /* space below the brand */
+}
+
+.sidebar ul {
+  list-style: none; /* no bullets */
+  margin: 0;
+  padding: 0; /* removes the default left space */
+  display: flex;
+  flex-direction: column; /* items stack top to bottom */
+  gap: 4px; /* 4px between menu items */
+}
+
+.sidebar li {
+  padding: 12px; /* makes each item about 40px tall */
+  color: #bcd6da;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.main {
+  flex: 1; /* takes all the leftover width */
+  background: #f4f7f6;
+  padding: 32px; /* 32px gap around the card */
+}
+
+.hero {
+  background: #0e3441;
+  color: white;
+  text-align: center;
+  padding: 48px 24px;
+  border-radius: 16px; /* rounded corners */
+}
+
+.hero h1 {
   font-size: 48px;
   color: #e3f5ed;
 }
 
-.landing p {
+.hero p {
   color: #bcd6da;
 }
 
-.landing ul {
+.hero ul {
   list-style: none;
   padding: 0;
 }
 
-.landing li {
-  margin-bottom: 8px;
+.hero li {
+  margin-bottom: 8px; /* small gap between list lines */
 }
 
-.landing button {
+.hero button {
   background: #15965f;
   color: white;
-  border: none;
+  border: none; /* removes the grey border */
   padding: 12px 24px;
 }
 
-.landing a {
-  color: #e3f5ed;
+.hero a {
+  color: #e3f5ed; /* readable link color on teal */
 }
