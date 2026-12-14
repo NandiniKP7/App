@@ -3,38 +3,6 @@
   min-height: 100vh; /* at least as tall as the window */
 }
 
-.sidebar {
-  width: 220px; /* fixed width */
-  flex-shrink: 0; /* stops the sidebar from shrinking in a narrow window */
-  background: #0e3441;
-  color: white;
-  padding: 24px 16px; /* 24px top and bottom, 16px left and right */
-  box-sizing: border-box; /* padding stays inside the 220px */
-}
-
-.brand {
-  font-size: 20px;
-  font-weight: bold;
-  color: #e3f5ed;
-  margin-bottom: 32px; /* space below the brand */
-}
-
-.sidebar ul {
-  list-style: none; /* no bullets */
-  margin: 0;
-  padding: 0; /* removes the default left space */
-  display: flex;
-  flex-direction: column; /* items stack top to bottom */
-  gap: 4px; /* 4px between menu items */
-}
-
-.sidebar li {
-  padding: 12px; /* makes each item about 40px tall */
-  color: #bcd6da;
-  border-radius: 6px;
-  font-size: 15px;
-}
-
 .main {
   flex: 1; /* takes all the leftover width */
   background: #f4f7f6;
