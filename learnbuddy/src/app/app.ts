@@ -1,9 +1,8 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
 import { Sidebar } from './sidebar/sidebar';
 
 @Component({
-  imports: [RouterOutlet,Sidebar],
+  imports: [Sidebar],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
