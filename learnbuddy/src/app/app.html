@@ -2,7 +2,7 @@
 <div class="shell">
   <!-- aside is a tag for side content, it only names the region -->
   <aside class="sidebar">
-    <div class="brand">❖ LearnBuddy</div>
+    <div class="brand">{{title}}</div>
     <!-- nav is a group of navigation links -->
     <nav>
       <!-- ul is an unordered list, each item inside it is an li -->
@@ -19,8 +19,14 @@
   <main class="main">
     <!-- hero is the teal card inside the main area -->
     <div class="hero">
-      <h1>❖ LearnBuddy</h1>
-      <p>Learn · Practice · Improve</p>
+      <span class="pill">{{todayLabel}}</span>
+      <h1>{{title}}</h1>
+      <p>{{tagline}}</p>
+      <p>Welcome back,<strong>{{learnerName }}</strong></p>
+      <p>Selected track:<span class="badge">{{selectedTrack}}</span></p>
+      <p>{{sessionsDone}} of {{sessionsTotal}} sessions done</p>
+      <p>{{sessionsTotal-sessionsDone}} sessions left</p>
+      <p> Name in captials:{{learnerName.toUpperCase()}} ({{learnerName.length}} letters)</p>
       <ul>
         <li>HTML</li>
         <li>CSS</li>

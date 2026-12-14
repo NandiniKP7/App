@@ -8,5 +8,11 @@ import { RouterOutlet } from '@angular/router';
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('learnbuddy');
+  title = '❖ LearnBuddy';
+  tagline = 'Learn · Practice · Improve';
+  learnerName = 'Nandini';
+  todayLabel = 'Monday, 14 December 2026';
+  selectedTrack = 'Angular';
+  sessionsDone = 3;
+  sessionsTotal = 76;
 }

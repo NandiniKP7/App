@@ -77,3 +77,22 @@
 .hero a {
   color: #e3f5ed; /* readable link color on teal */
 }
+.badge
+{ 
+  display: inline-block;
+  background: #40ec8e;
+  color: #0e3441;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: bold;
+}
+.pill {
+  display: inline-block;
+  background:white;
+  color: #0e3441;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: bold;
+}
