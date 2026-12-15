@@ -1,63 +1,75 @@
+/* The outer box that holds the sidebar and the main area */
 .shell {
-  display: flex; /* puts sidebar and main side by side */
-  min-height: 100vh; /* at least as tall as the window */
+  display: flex; /* children (sidebar and main) sit side by side in a row */
+  min-height: 100vh; /* at least as tall as the window, so the sidebar can fill it */
 }
 
+/* The off-white area on the right */
 .main {
-  flex: 1; /* takes all the leftover width */
-  background: #f4f7f6;
-  padding: 32px; /* 32px gap around the card */
+  flex: 1; /* takes all the width the sidebar leaves over */
+  background: #f4f7f6; /* off-white */
+  padding: 32px; /* 32px gap between the area's edge and the card */
 }
 
+/* The teal card inside the main area */
 .hero {
-  background: #0e3441;
-  color: white;
-  text-align: center;
-  padding: 48px 24px;
+  background: #0e3441; /* dark teal */
+  color: white; /* default text color, children inherit it */
+  text-align: center; /* centers the text and inline things like the button */
+  padding: 48px 24px; /* 48px top and bottom, 24px left and right, inside the card */
   border-radius: 16px; /* rounded corners */
 }
 
+/* The title */
 .hero h1 {
-  font-size: 48px;
-  color: #e3f5ed;
+  font-size: 48px; /* big, so it is at least 3x the 16px text */
+  color: #e3f5ed; /* mint */
 }
 
+/* Every paragraph in the card (tagline, welcome, progress...) */
 .hero p {
-  color: #bcd6da;
+  color: #bcd6da; /* pale teal, overrides the inherited white */
 }
 
+/* The "HTML, CSS, Angular" list */
 .hero ul {
-  list-style: none;
-  padding: 0;
+  list-style: none; /* no bullets */
+  padding: 0; /* removes the default left space so the list is truly centered */
 }
 
 .hero li {
   margin-bottom: 8px; /* small gap between list lines */
 }
 
+/* The Start learning button */
 .hero button {
-  background: #15965f;
-  color: white;
-  border: none; /* removes the grey border */
-  padding: 12px 24px;
+  background: #15965f; /* green */
+  color: white; /* buttons do not inherit color, so we set it here */
+  border: none; /* removes the default grey border */
+  padding: 12px 24px; /* 12px top and bottom, 24px left and right: room around the text */
 }
 
+/* The "Angular" link in the last line */
 .hero a {
-  color: #e3f5ed; /* readable link color on teal */
+  color: #e3f5ed; /* the default blue is hard to read on teal */
 }
-.badge
-{ 
-  display: inline-block;
-  background: #40ec8e;
-  color: #0e3441;
-  padding: 6px 14px;
-  border-radius: 999px;
+
+/* The green label for the selected track.
+   It is a span (inline), so it needs inline-block to accept padding and size. */
+.badge {
+  display: inline-block; /* sits in the text line but behaves like a box */
+  background: #40ec8e; /* bright green */
+  color: #0e3441; /* dark teal text, readable on green */
+  padding: 6px 14px; /* 6px top and bottom, 14px left and right */
+  border-radius: 999px; /* a number bigger than half the height gives fully round ends */
   font-size: 13px;
   font-weight: bold;
 }
+
+/* The date label at the top, same shape as the badge but white */
 .pill {
   display: inline-block;
-  background:white;
+  background: white;
   color: #0e3441;
   padding: 6px 14px;
   border-radius: 999px;

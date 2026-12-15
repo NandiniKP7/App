@@ -1,41 +1,65 @@
+/* :host is the <app-sidebar> tag itself.
+   Purpose: makes the aside inside it as tall as the window. */
 :host {
-  display: flex;
-  flex-shrink: 0;
+  display: flex; /* the tag becomes a flex container, so the aside stretches to full height */
+  flex-shrink: 0; /* the tag refuses to shrink in a narrow window */
 }
 
+/* The dark column */
 .sidebar {
   width: 220px; /* fixed width */
-  flex-shrink: 0; /* stops the sidebar from shrinking in a narrow window */
-  background: #0e3441;
-  color: white;
+  flex-shrink: 0; /* stays 220px even in a narrow window */
+  background: #0e3441; /* dark teal */
+  color: white; /* default text color inside */
   padding: 24px 16px; /* 24px top and bottom, 16px left and right */
   box-sizing: border-box; /* padding stays inside the 220px */
+  display: flex; /* needed so margin-top: auto on the footer works */
+  flex-direction: column; /* children stack top to bottom */
 }
 
+/* The brand text at the top */
 .brand {
-  font-size: 20px;
+  font-size: 20px; /* bigger than the menu text */
   font-weight: bold;
-  color: #e3f5ed;
-  margin-bottom: 32px; /* space below the brand */
+  color: #e3f5ed; /* mint */
+  margin-bottom: 32px; /* space between brand and menu */
 }
 
+/* The menu list */
 .sidebar ul {
   list-style: none; /* no bullets */
-  margin: 0;
+  margin: 0; /* removes the browser's default margin */
   padding: 0; /* removes the default left space */
-  display: flex;
+  display: flex; /* lets us use gap */
   flex-direction: column; /* items stack top to bottom */
-  gap: 4px; /* 4px between menu items */
+  gap: 4px; /* exactly 4px between neighbours */
 }
 
+/* Every menu item */
 .sidebar li {
-  padding: 12px; /* makes each item about 40px tall */
-  color: #bcd6da;
-  border-radius: 6px;
+  padding: 12px 12px 12px 8px; /* left is 8 because the border adds 4: 8 + 4 = 12 */
+  border-left: 4px solid transparent; /* invisible bar, so every item has the same box and the text never jumps */
+  color: #bcd6da; /* pale teal text */
+  border-radius: 6px; /* rounded corners */
   font-size: 15px;
 }
+
+/* Mouse over an item */
 .sidebar li:hover {
+  background: #14485a; /* lighter teal */
+  color: white;
+  cursor: pointer; /* hand cursor, promises a click */
+}
+
+/* The current item (class="active" in the HTML).
+   Written AFTER :hover, so it wins when both apply. */
+.sidebar li.active {
   background: #14485a;
   color: white;
-  cursor: pointer;
+  border-left-color: #e3f5ed; /* makes the invisible bar pale and visible */
+}
+
+/* The "Signed in as" line */
+.footer {
+  margin-top: auto; /* takes all the free space above it, so it sits at the bottom */
 }

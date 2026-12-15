@@ -8,4 +8,6 @@ import { Component } from '@angular/core';
 })
 export class Sidebar {
    title = '❖ LearnBuddy';
+   learnerName="nandini";
+   
 }
