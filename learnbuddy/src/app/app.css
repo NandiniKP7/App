@@ -76,3 +76,48 @@
   font-size: 13px;
   font-weight: bold;
 }
+.learning {
+  margin-top: 32px; /* space between the hero and this section */
+}
+
+.learning h2 {
+  color: #0e3441; /* dark teal on the off-white background */
+}
+
+.cards {
+  display: flex; /* cards side by side */
+  gap: 16px; /* 16px between the cards */
+  margin-top: 16px;
+}
+
+.card {
+  flex: 1; /* two equal columns */
+  background: white;
+  border: 2px solid #d9e3e5; /* same border width on every card */
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.bar {
+  height: 10px;
+  background: #e3f5ed; /* pale track */
+  border-radius: 999px;
+  overflow: hidden; /* clips anything sticking out */
+}
+
+.bar-fill {
+  height: 100%;
+  background: #15965f; /* green; the width comes from Angular */
+}
+
+.card button {
+  background: #15965f;
+  color: white; /* buttons don't inherit color */
+  border: none;
+  padding: 12px 24px;
+}
+
+.card button:disabled {
+  background: #9bb8b0; /* looks blocked */
+  cursor: not-allowed;
+}

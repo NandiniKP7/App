@@ -13,6 +13,9 @@ export class App {
   learnerName = 'Nandini';
   todayLabel = 'Monday, 14 December 2026';
   selectedTrack = 'Angular';
-  sessionsDone = 3;
+  sessionsDone = 6;
   sessionsTotal = 76;
+  angularProgress=Math.round(6/76*100)
+  isDone=false
+  typeScriptProgress=Math.round(52/146*100)
 }

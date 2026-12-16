@@ -1,20 +1,24 @@
 <!-- shell is the outer box that holds sidebar and main side by side -->
 <div class="shell">
-<app-sidebar></app-sidebar>
+  <app-sidebar></app-sidebar>
   <!-- main is the main content of the page, used only once -->
   <main class="main">
     <!-- hero is the teal card inside the main area -->
     <div class="hero">
       <header>
-      <span class="pill">{{todayLabel}}</span>
-      <h1>{{title}}</h1>
-      <p>{{tagline}}</p>
+        <span class="pill">{{ todayLabel }}</span>
+        <h1>{{ title }}</h1>
+        <p>{{ tagline }}</p>
       </header>
-      <p>Welcome back,<strong>{{learnerName }}</strong></p>
-      <p>Selected track:<span class="badge">{{selectedTrack}}</span></p>
-      <p>{{sessionsDone}} of {{sessionsTotal}} sessions done</p>
-      <p>{{sessionsTotal-sessionsDone}} sessions left</p>
-      <p> Name in captials:{{learnerName.toUpperCase()}} ({{learnerName.length}} letters)</p>
+      <p>
+        Welcome back,<strong>{{ learnerName }}</strong>
+      </p>
+      <p>
+        Selected track:<span class="badge">{{ selectedTrack }}</span>
+      </p>
+      <p>{{ sessionsDone }} of {{ sessionsTotal }} sessions done</p>
+      <p>{{ sessionsTotal - sessionsDone }} sessions left</p>
+      <p>Name in captials:{{ learnerName.toUpperCase() }} ({{ learnerName.length }} letters)</p>
       <ul>
         <li>HTML</li>
         <li>CSS</li>
@@ -24,5 +28,27 @@
       <!-- a tag gives the link, href holds the address -->
       <p>Built with <a href="https://angular.dev">Angular</a></p>
     </div>
+    <section class="learning">
+      <h2>My Learning</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Angular</h3>
+          <div class="bar">
+            <div class="bar-fill" [style.width.%]="angularProgress"></div>
+          </div>
+          <p>{{ angularProgress }}% complete</p>
+          <button [disabled]="angularProgress >= 100">Continue</button>
+        </div>
+
+        <div class="card">
+          <h3>TypeScript</h3>
+          <div class="bar">
+            <div class="bar-fill" [style.width.%]="typeScriptProgress"></div>
+          </div>
+          <p>{{ typeScriptProgress }}% complete</p>
+          <button [disabled]="typeScriptProgress >= 100">Continue</button>
+        </div>
+      </div>
+    </section>
   </main>
 </div>
