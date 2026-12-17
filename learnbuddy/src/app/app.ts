@@ -15,7 +15,23 @@ export class App {
   selectedTrack = 'Angular';
   sessionsDone = 6;
   sessionsTotal = 76;
-  angularProgress=Math.round(6/76*100)
-  isDone=false
-  typeScriptProgress=Math.round(52/146*100)
+  // angularProgress = Math.round((6 / 76) * 100);
+   angularProgress = 0
+  isDone = false;
+  //typeScriptProgress = Math.round((52 / 146) * 100);
+  typeScriptProgress = 100
+
+  aPath = 'track-a.svg';
+  tPath = 'track-ts.svg';
+  state(value: number): string {
+    if (value == 0) {
+      return 'not-started';
+    } else if (value == 100) {
+      return 'complete';
+    } else return 'in-progress';
+  }
+  clamp(value:number):number
+  {
+    return Math.max(0,Math.min(100, value))
+  }
 }

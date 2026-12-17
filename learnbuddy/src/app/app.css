@@ -121,3 +121,21 @@
   background: #9bb8b0; /* looks blocked */
   cursor: not-allowed;
 }
+.sidebyside {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.icon {
+  width: 36px;
+  height: 36px;
+}
+.not-started p {
+  color: #5b6b73;
+}
+.complete p {
+  color: #15965f;
+}
+.in-progress p {
+  color: yellow;
+}
