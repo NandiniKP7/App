@@ -34,4 +34,24 @@ export class App {
   {
     return Math.max(0,Math.min(100, value))
   }
+  searchText:string=''
+
+  getSelectedCard(value:string)
+  {
+    this.selectedTrack=value
+  }
+  onSearch(event:Event):void{
+    this.searchText=(event.target as HTMLInputElement).value
+  }
+  get searchLine(): string {
+  if (this.searchText == '') {
+    return 'Type to search';
+  }
+  return 'Searching for: ' + this.searchText;
+}
+  clearText()
+  {
+    this.searchText=''
+    this.selectedTrack='Angular'
+  }
 }

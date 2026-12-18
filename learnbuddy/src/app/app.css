@@ -139,3 +139,42 @@
 .in-progress p {
   color: yellow;
 }
+.card.selected
+{
+   border-color: green;
+}
+.card .select
+{
+  background:none;
+  border:none;
+  color:inherit;
+  font:inherit;
+  display:flex;
+  align-items: center;
+  gap:1px;
+  padding: 0;
+
+}
+.toolbar {
+  display: flex;       /* box and button side by side */
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.search {
+  flex: 1;             /* the box takes all the leftover width */
+  padding: 10px 12px;
+  border: 1px solid #d9e3e5;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.reset {
+  background: white;
+  color: #15965f;
+  border: 2px solid #15965f;
+  border-radius: 8px;
+  padding: 8px 20px;
+  font-weight: bold;
+  cursor: pointer;
+}

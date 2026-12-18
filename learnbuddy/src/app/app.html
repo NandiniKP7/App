@@ -1,18 +1,17 @@
-<!-- shell is the outer box that holds sidebar and main side by side -->
+<!-- shell: the outer box, sidebar and main side by side -->
 <div class="shell">
-  <!-- the sidebar component, its own HTML and CSS live in the sidebar folder -->
   <app-sidebar></app-sidebar>
 
-  <!-- main is the main content of the page, used only once -->
+  <!-- main: the main content of the page, used once -->
   <main class="main">
-    <!-- hero is the teal card inside the main area -->
+    <!-- hero: the teal card -->
     <div class="hero">
-      <!-- header groups the intro: date pill, title and tagline -->
       <header>
         <span class="pill">{{ todayLabel }}</span>
         <h1>{{ title }}</h1>
         <p>{{ tagline }}</p>
       </header>
+
       <p>
         Welcome back,<strong>{{ learnerName }}</strong>
       </p>
@@ -20,75 +19,97 @@
         Selected track:<span class="badge">{{ selectedTrack }}</span>
       </p>
       <p>{{ sessionsDone }} of {{ sessionsTotal }} sessions done</p>
-      <!-- calculated from two properties, so it changes when sessionsDone changes -->
       <p>{{ sessionsTotal - sessionsDone }} sessions left</p>
-      <!-- string methods: toUpperCase() makes capitals, length counts the letters -->
       <p>Name in captials:{{ learnerName.toUpperCase() }} ({{ learnerName.length }} letters)</p>
+
       <ul>
         <li>HTML</li>
         <li>CSS</li>
         <li>Angular</li>
       </ul>
+
       <button>Start learning</button>
-      <!-- a tag gives the link, href holds the address -->
       <p>Built with <a href="https://angular.dev">Angular</a></p>
     </div>
 
-    <!-- learning is the My Learning section under the hero -->
+    <!-- learning: the My Learning section under the hero -->
     <section class="learning">
       <h2>My Learning</h2>
-      <!-- cards is the row that holds the two cards -->
+      <div class="toolbar">
+        <input
+          class="search"
+          type="search"
+          placeholder="Type to search"
+          aria-label="Search topics"
+          [value]="searchText"
+          (input)="onSearch($event)"
+        />
+        <button type="button" class="reset" (click)="clearText()">Reset</button>
+      </div>
+      <p>{{ searchLine }}</p>
       <div class="cards">
-
         <!-- Angular card.
-             [class] adds the state word (not-started, in-progress, complete) as a class.
-             clamp keeps the number between 0 and 100, so 130 counts as 100 -->
-        <div class="card" [class]="state(clamp(angularProgress))">
-          <!-- icon and title in one row -->
-          <div class="sidebyside">
-            <!-- [src] takes the picture path from the class -->
-            <img class="icon" [src]="aPath" alt="AngularIcon" />
-            <h3>Angular</h3>
-          </div>
-          <!-- the bar is a div, so role tells a screen reader it is a progress bar.
-               min, max and label are fixed text. aria-valuenow changes, so it needs [attr.] -->
+             [class.selected]: on when this track is selected.
+             [class]: the state word (not-started, in-progress, complete).
+             clamp: keeps the number between 0 and 100 -->
+        <div
+          class="card"
+          [class.selected]="selectedTrack === 'Angular'"
+          [class]="state(clamp(angularProgress))"
+        >
+          <h3>
+            <button type="button" class="select" (click)="getSelectedCard('Angular')">
+              <img class="icon" [src]="aPath" alt="AngularIcon" />
+              <span>Angular</span>
+            </button>
+          </h3>
+
+          <!-- role makes the div a progress bar for screen readers;
+               only aria-valuenow changes, so it needs [attr.] -->
           <div
             class="bar"
             role="progressbar"
-            aria-valuemax="100"
-            aria-valuemin="0"
             aria-label="Angular progress"
+            aria-valuemin="0"
+            aria-valuemax="100"
             [attr.aria-valuenow]="clamp(angularProgress)"
           >
-            <!-- the green part, its width in percent comes from the number -->
             <div class="bar-fill" [style.width.%]="clamp(angularProgress)"></div>
           </div>
+
           <p>{{ clamp(angularProgress) }}% complete</p>
-          <!-- disabled is true when the progress reaches 100 -->
           <button [disabled]="clamp(angularProgress) >= 100">Continue</button>
         </div>
 
         <!-- TypeScript card, the same parts with its own number -->
-        <div class="card" [class]="state(clamp(typeScriptProgress))">
-          <div class="sidebyside">
-            <img class="icon" [src]="tPath" alt="TypeScriptIcon" />
-            <h3>TypeScript</h3>
-          </div>
+        <div
+          class="card"
+          [class.selected]="selectedTrack === 'TypeScript'"
+          [class]="state(clamp(typeScriptProgress))"
+        >
+          <h3>
+            <button type="button" class="select" (click)="getSelectedCard('TypeScript')">
+              <img class="icon" [src]="tPath" alt="TypeScriptIcon" />
+              <span>TypeScript</span>
+            </button>
+          </h3>
+
           <div
             class="bar"
             role="progressbar"
-            aria-valuemax="100"
-            aria-valuemin="0"
             aria-label="TypeScript progress"
+            aria-valuemin="0"
+            aria-valuemax="100"
             [attr.aria-valuenow]="clamp(typeScriptProgress)"
           >
             <div class="bar-fill" [style.width.%]="clamp(typeScriptProgress)"></div>
           </div>
+
           <p>{{ clamp(typeScriptProgress) }}% complete</p>
           <button [disabled]="clamp(typeScriptProgress) >= 100">Continue</button>
         </div>
-
       </div>
+      <p>Selected:{{ selectedTrack }}</p>
     </section>
   </main>
 </div>
