@@ -178,3 +178,20 @@
   font-weight: bold;
   cursor: pointer;
 }
+.card label {
+  border-radius: 8px;
+  border: 2px solid grey;
+  padding: 8px 12px;
+  margin: 4px;
+  cursor: pointer;
+  display: inline-block
+}
+.card .save
+{
+  margin-top: 8px;
+  border-radius: 8px;
+}
+.card label.selected {
+  border-color: #15965f;
+  background: #e3f5ed;
+}

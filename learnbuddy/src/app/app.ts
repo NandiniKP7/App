@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import { Sidebar } from './sidebar/sidebar';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-  imports: [Sidebar],
+  imports: [Sidebar, FormsModule],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -16,10 +17,10 @@ export class App {
   sessionsDone = 6;
   sessionsTotal = 76;
   // angularProgress = Math.round((6 / 76) * 100);
-   angularProgress = 0
+  angularProgress = 0;
   isDone = false;
   //typeScriptProgress = Math.round((52 / 146) * 100);
-  typeScriptProgress = 100
+  typeScriptProgress = 100;
 
   aPath = 'track-a.svg';
   tPath = 'track-ts.svg';
@@ -30,28 +31,33 @@ export class App {
       return 'complete';
     } else return 'in-progress';
   }
-  clamp(value:number):number
-  {
-    return Math.max(0,Math.min(100, value))
+  clamp(value: number): number {
+    return Math.max(0, Math.min(100, value));
   }
-  searchText:string=''
+  searchText: string = '';
 
-  getSelectedCard(value:string)
-  {
-    this.selectedTrack=value
+  getSelectedCard(value: string) {
+    this.selectedTrack = value;
   }
-  onSearch(event:Event):void{
-    this.searchText=(event.target as HTMLInputElement).value
+  onSearch(event: Event): void {
+    this.searchText = (event.target as HTMLInputElement).value;
   }
   get searchLine(): string {
-  if (this.searchText == '') {
-    return 'Type to search';
+    if (this.searchText == '') {
+      return 'Type to search';
+    }
+    return 'Searching for: ' + this.searchText;
   }
-  return 'Searching for: ' + this.searchText;
-}
-  clearText()
-  {
-    this.searchText=''
-    this.selectedTrack='Angular'
+  clearText() {
+    this.searchText = '';
+    this.selectedTrack = 'Angular';
+  }
+  binding: number = 30;
+  saveNumber:number =30
+ 
+  savebtn() {
+    if (this.binding != this.saveNumber) {
+      this.saveNumber=this.binding
+    }
   }
 }

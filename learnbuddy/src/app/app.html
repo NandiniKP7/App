@@ -110,6 +110,25 @@
         </div>
       </div>
       <p>Selected:{{ selectedTrack }}</p>
+      <h3>Today's check-in:{{ saveNumber }} mins</h3>
+      <div class="card">
+        <div>
+          <p>How much time do you have today ?</p>
+          <label [class.selected]="binding === 15">
+            <input type="radio" name="mins" [(ngModel)]="binding" [value]="15" /> 15 min
+          </label>
+          <label [class.selected]="binding === 30">
+            <input type="radio" name="mins" [(ngModel)]="binding" [value]="30" /> 30 min
+          </label>
+          <label [class.selected]="binding === 45">
+            <input type="radio" name="mins" [(ngModel)]="binding" [value]="45" /> 45 min
+          </label>
+          <label [class.selected]="binding === 60">
+            <input type="radio" name="mins" [(ngModel)]="binding" [value]="60" /> 60 min
+          </label>
+        </div>
+        <button class="save"[disabled]="binding === saveNumber" (click)="savebtn()">Save plan</button>
+      </div>
     </section>
   </main>
 </div>
