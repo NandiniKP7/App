@@ -7,7 +7,7 @@
     <!-- hero: the teal card -->
     <div class="hero">
       <header>
-        <span class="pill">{{ todayLabel }}</span>
+        <span class="hero-date">{{ todayLabel }}</span>
         <h1>{{ title }}</h1>
         <p>{{ tagline }}</p>
       </header>
@@ -16,7 +16,7 @@
         Welcome back,<strong>{{ learnerName }}</strong>
       </p>
       <p>
-        Selected track:<span class="badge">{{ selectedTrack }}</span>
+        Selected track:<span class="hero-track-badge">{{ selectedTrack }}</span>
       </p>
       <p>{{ sessionsDone }} of {{ sessionsTotal }} sessions done</p>
       <p>{{ sessionsTotal - sessionsDone }} sessions left</p>
@@ -28,13 +28,15 @@
         <li>Angular</li>
       </ul>
 
-      <button>Start learning</button>
+      <button class="btn-primary">Start learning</button>
       <p>Built with <a href="https://angular.dev">Angular</a></p>
     </div>
 
     <!-- learning: the My Learning section under the hero -->
     <section class="learning">
       <h2>My Learning</h2>
+
+      <!-- toolbar: search box and Reset -->
       <div class="toolbar">
         <input
           class="search"
@@ -44,21 +46,22 @@
           [value]="searchText"
           (input)="onSearch($event)"
         />
-        <button type="button" class="reset" (click)="clearText()">Reset</button>
+        <button type="button" class="btn-outline" (click)="clearText()">Reset</button>
       </div>
       <p>{{ searchLine }}</p>
+
       <div class="cards">
         <!-- Angular card.
              [class.selected]: on when this track is selected.
              [class]: the state word (not-started, in-progress, complete).
              clamp: keeps the number between 0 and 100 -->
         <div
-          class="card"
+          class="track-card"
           [class.selected]="selectedTrack === 'Angular'"
           [class]="state(clamp(angularProgress))"
         >
           <h3>
-            <button type="button" class="select" (click)="getSelectedCard('Angular')">
+            <button type="button" class="card-select-btn" (click)="getSelectedCard('Angular')">
               <img class="icon" [src]="aPath" alt="AngularIcon" />
               <span>Angular</span>
             </button>
@@ -78,17 +81,17 @@
           </div>
 
           <p>{{ clamp(angularProgress) }}% complete</p>
-          <button [disabled]="clamp(angularProgress) >= 100">Continue</button>
+          <button class="btn-primary" [disabled]="clamp(angularProgress) >= 100">Continue</button>
         </div>
 
         <!-- TypeScript card, the same parts with its own number -->
         <div
-          class="card"
+          class="track-card"
           [class.selected]="selectedTrack === 'TypeScript'"
           [class]="state(clamp(typeScriptProgress))"
         >
           <h3>
-            <button type="button" class="select" (click)="getSelectedCard('TypeScript')">
+            <button type="button" class="card-select-btn" (click)="getSelectedCard('TypeScript')">
               <img class="icon" [src]="tPath" alt="TypeScriptIcon" />
               <span>TypeScript</span>
             </button>
@@ -106,29 +109,85 @@
           </div>
 
           <p>{{ clamp(typeScriptProgress) }}% complete</p>
-          <button [disabled]="clamp(typeScriptProgress) >= 100">Continue</button>
+          <button class="btn-primary" [disabled]="clamp(typeScriptProgress) >= 100">
+            Continue
+          </button>
         </div>
       </div>
       <p>Selected:{{ selectedTrack }}</p>
-      <h3>Today's check-in:{{ saveNumber }} mins</h3>
-      <div class="card">
-        <div>
+
+      <!-- check-in: pick minutes (draft = binding), Save copies it to saveNumber -->
+      <h3>Today's check-in:</h3>
+      <div class="checkin-card">
+        <div class="time-options">
           <p>How much time do you have today ?</p>
-          <label [class.selected]="binding === 15">
+          <label class="time-option" [class.selected]="binding === 15">
             <input type="radio" name="mins" [(ngModel)]="binding" [value]="15" /> 15 min
           </label>
-          <label [class.selected]="binding === 30">
+          <label class="time-option" [class.selected]="binding === 30">
             <input type="radio" name="mins" [(ngModel)]="binding" [value]="30" /> 30 min
           </label>
-          <label [class.selected]="binding === 45">
+          <label class="time-option" [class.selected]="binding === 45">
             <input type="radio" name="mins" [(ngModel)]="binding" [value]="45" /> 45 min
           </label>
-          <label [class.selected]="binding === 60">
+          <label class="time-option" [class.selected]="binding === 60">
             <input type="radio" name="mins" [(ngModel)]="binding" [value]="60" /> 60 min
           </label>
         </div>
-        <button class="save"[disabled]="binding === saveNumber" (click)="savebtn()">Save plan</button>
+        <button
+          class="btn-primary save-btn"
+          [disabled]="binding === saveNumber"
+          (click)="savebtn()"
+        >
+          Save plan
+        </button>
+        <p>Today's check-in:{{ saveNumber }} mins</p>
+        <p></p>
       </div>
+
+      <!-- topics: the list built with @for, @switch, @if -->
+      <h3>Topics</h3>
+      <div class="topic-tools">
+        <button class="btn-outline" (click)="clearList()">Clear list</button>
+        <button class="btn-outline" (click)="restoreList()">Restore list</button>
+        <button class="btn-outline" (click)="reverseList()">Reverse order</button>
+      </div>
+      <ul class="topic-list">
+        @for (topic of topicsList; track topic.id) {
+          <li class="topic-row">
+            <input
+              class="topic-check"
+              type="checkbox"
+              [attr.aria-label]="'Select ' + topic.title"
+            />
+            <span class="topic-title">{{ topic.title }}</span>
+
+            <!-- badge: one word per status; @default catches anything unexpected -->
+            @switch (topic.status) {
+              @case ('done') {
+                <span class="status status-done">Done</span>
+              }
+              @case ('in-progress') {
+                <span class="status status-progress">In Progress</span>
+              }
+              @case ('todo') {
+                <span class="status status-todo">Todo</span>
+              }
+              @default {
+                <span class="status status-unknown">unknown</span>
+              }
+            }
+
+            <!-- Start: only for topics that are not done -->
+            @if (topic.status !== 'done') {
+              <button type="button" class="btn-primary btn-small">Start</button>
+            }
+          </li>
+        }
+        @if (topicsList.length <= 0) {
+          <li class="topic-empty">No topics</li>
+        }
+      </ul>
     </section>
   </main>
 </div>

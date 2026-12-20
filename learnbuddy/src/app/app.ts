@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { Sidebar } from './sidebar/sidebar';
 import { FormsModule } from '@angular/forms';
+import { STARTER_TOPICS, Topic } from './topics';
 
 @Component({
   imports: [Sidebar, FormsModule],
@@ -16,6 +17,7 @@ export class App {
   selectedTrack = 'Angular';
   sessionsDone = 6;
   sessionsTotal = 76;
+  topicsList: Topic[] = [...STARTER_TOPICS];
   // angularProgress = Math.round((6 / 76) * 100);
   angularProgress = 0;
   isDone = false;
@@ -53,11 +55,24 @@ export class App {
     this.selectedTrack = 'Angular';
   }
   binding: number = 30;
-  saveNumber:number =30
- 
+  saveNumber: number = 30;
+
   savebtn() {
     if (this.binding != this.saveNumber) {
-      this.saveNumber=this.binding
+      this.saveNumber = this.binding;
     }
+  }
+  clearList()
+  {
+    this.topicsList=[]
+  }
+  restoreList()
+  {
+    this.topicsList=[...STARTER_TOPICS];
+  }
+  reverseList()
+  {
+    //this.topicsList=this.topicsList.sort((a,b)=>b.id-a.id)
+    this.topicsList = [...this.topicsList].reverse();
   }
 }

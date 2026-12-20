@@ -1,135 +1,158 @@
+/* =====================================================================
+   LearnBuddy styles. Sections follow the page from top to bottom.
+
+   BUTTON MAP: find the button, grab its class
+   ---------------------------------------------------------------------
+   .btn-primary       green filled button
+                        - "Start learning" (hero)
+                        - "Continue" (the two track cards)
+                        - "Save plan"   (also has .save-btn)
+                        - "Start"       (topic rows, also has .btn-small)
+   .btn-outline       white button with a green border
+                        - "Reset" (search toolbar)
+                        - "Clear list", "Restore list", "Reverse order"
+   .card-select-btn   invisible button around a track's icon + name
+   (a disabled button is styled by :disabled on its own class)
+
+   CLASS MAP: what each name is on the page
+   ---------------------------------------------------------------------
+   .shell .main .hero             page frame and the teal card
+   .hero-date .hero-track-badge   the white date pill, the green track badge
+   .learning .toolbar .search     My Learning section, search row
+   .cards .track-card             the two track cards
+   .checkin-card .time-options    the check-in box and its row of options
+   .time-option (.selected)       one 15/30/45/60 min option
+   .topic-tools                   row with Clear, Restore, Reverse
+   .topic-list .topic-row         the list and one row in it
+   .topic-title .topic-check      title and checkbox inside a row
+   .status .status-*              the badge in a row
+   .topic-empty                   message when the list is empty
+   ===================================================================== */
+
+
+/* ---------- PAGE FRAME ---------- */
+
 /* The outer box that holds the sidebar and the main area */
 .shell {
-  display: flex; /* children (sidebar and main) sit side by side in a row */
-  min-height: 100vh; /* at least as tall as the window, so the sidebar can fill it */
+  display: flex; /* sidebar and main side by side */
+  min-height: 100vh; /* at least window height, so the sidebar can fill it */
 }
 
 /* The off-white area on the right */
 .main {
-  flex: 1; /* takes all the width the sidebar leaves over */
-  background: #f4f7f6; /* off-white */
-  padding: 32px; /* 32px gap between the area's edge and the card */
+  flex: 1; /* takes all the width the sidebar leaves */
+  background: #f4f7f6;
+  padding: 32px;
 }
 
-/* The teal card inside the main area */
+
+/* ---------- HERO (teal card) ---------- */
+
 .hero {
   background: #0e3441; /* dark teal */
-  color: white; /* default text color, children inherit it */
-  text-align: center; /* centers the text and inline things like the button */
-  padding: 48px 24px; /* 48px top and bottom, 24px left and right, inside the card */
-  border-radius: 16px; /* rounded corners */
+  color: white; /* default text colour, children inherit it */
+  text-align: center;
+  padding: 48px 24px; /* 48 top/bottom, 24 left/right */
+  border-radius: 16px;
 }
 
-/* The title */
 .hero h1 {
-  font-size: 48px; /* big, so it is at least 3x the 16px text */
+  font-size: 48px;
   color: #e3f5ed; /* mint */
 }
 
-/* Every paragraph in the card (tagline, welcome, progress...) */
+/* Every paragraph in the hero */
 .hero p {
-  color: #bcd6da; /* pale teal, overrides the inherited white */
+  color: #bcd6da; /* pale teal */
 }
 
 /* The "HTML, CSS, Angular" list */
 .hero ul {
-  list-style: none; /* no bullets */
-  padding: 0; /* removes the default left space so the list is truly centered */
+  list-style: none;
+  padding: 0;
 }
 
 .hero li {
-  margin-bottom: 8px; /* small gap between list lines */
+  margin-bottom: 8px;
 }
 
-/* The Start learning button */
-.hero button {
-  background: #15965f; /* green */
-  color: white; /* buttons do not inherit color, so we set it here */
-  border: none; /* removes the default grey border */
-  padding: 12px 24px; /* 12px top and bottom, 24px left and right: room around the text */
-}
-
-/* The "Angular" link in the last line */
 .hero a {
-  color: #e3f5ed; /* the default blue is hard to read on teal */
+  color: #e3f5ed; /* default blue is hard to read on teal */
 }
 
-/* The green label for the selected track.
-   It is a span (inline), so it needs inline-block to accept padding and size. */
-.badge {
-  display: inline-block; /* sits in the text line but behaves like a box */
-  background: #40ec8e; /* bright green */
-  color: #0e3441; /* dark teal text, readable on green */
-  padding: 6px 14px; /* 6px top and bottom, 14px left and right */
-  border-radius: 999px; /* a number bigger than half the height gives fully round ends */
+/* White date label at the top (a span, so it needs inline-block) */
+.hero-date {
+  display: inline-block;
+  background: white;
+  color: #0e3441;
+  padding: 6px 14px;
+  border-radius: 999px; /* fully round ends */
   font-size: 13px;
   font-weight: bold;
 }
 
-/* The date label at the top, same shape as the badge but white */
-.pill {
+/* Green label for the selected track */
+.hero-track-badge {
   display: inline-block;
-  background: white;
+  background: #40ec8e;
   color: #0e3441;
   padding: 6px 14px;
   border-radius: 999px;
   font-size: 13px;
   font-weight: bold;
 }
+
+
+/* ---------- MY LEARNING ---------- */
+
 .learning {
   margin-top: 32px; /* space between the hero and this section */
 }
 
 .learning h2 {
-  color: #0e3441; /* dark teal on the off-white background */
+  color: #0e3441;
 }
 
+/* Search row: box and Reset side by side */
+.toolbar {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.search {
+  flex: 1; /* the box takes all the leftover width */
+  padding: 10px 12px;
+  border: 1px solid #d9e3e5;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+/* The two track cards side by side */
 .cards {
-  display: flex; /* cards side by side */
-  gap: 16px; /* 16px between the cards */
+  display: flex;
+  gap: 16px;
   margin-top: 16px;
 }
 
-.card {
-  flex: 1; /* two equal columns */
+
+/* ---------- BOXES: track cards and the check-in box share one look ---------- */
+
+.track-card,
+.checkin-card {
+  flex: 1; /* two equal columns inside .cards */
   background: white;
-  border: 2px solid #d9e3e5; /* same border width on every card */
+  border: 2px solid #d9e3e5; /* same border width everywhere */
   border-radius: 12px;
   padding: 20px;
 }
 
-.bar {
-  height: 10px;
-  background: #e3f5ed; /* pale track */
-  border-radius: 999px;
-  overflow: hidden; /* clips anything sticking out */
+/* Chosen track card: only the border colour changes */
+.track-card.selected {
+  border-color: green;
 }
 
-.bar-fill {
-  height: 100%;
-  background: #15965f; /* green; the width comes from Angular */
-}
-
-.card button {
-  background: #15965f;
-  color: white; /* buttons don't inherit color */
-  border: none;
-  padding: 12px 24px;
-}
-
-.card button:disabled {
-  background: #9bb8b0; /* looks blocked */
-  cursor: not-allowed;
-}
-.sidebyside {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-.icon {
-  width: 36px;
-  height: 36px;
-}
+/* State word added by Angular on the track card: colours the "% complete" line */
 .not-started p {
   color: #5b6b73;
 }
@@ -139,37 +162,153 @@
 .in-progress p {
   color: yellow;
 }
-.card.selected
-{
-   border-color: green;
-}
-.card .select
-{
-  background:none;
-  border:none;
-  color:inherit;
-  font:inherit;
-  display:flex;
-  align-items: center;
-  gap:1px;
-  padding: 0;
 
-}
-.toolbar {
-  display: flex;       /* box and button side by side */
-  gap: 12px;
-  margin-top: 12px;
+.icon {
+  width: 36px;
+  height: 36px;
 }
 
-.search {
-  flex: 1;             /* the box takes all the leftover width */
-  padding: 10px 12px;
-  border: 1px solid #d9e3e5;
+/* Progress bar: grey-green track and green fill (width comes from Angular) */
+.bar {
+  height: 10px;
+  background: #e3f5ed;
+  border-radius: 999px;
+  overflow: hidden; /* clips anything sticking out */
+}
+
+.bar-fill {
+  height: 100%;
+  background: #15965f;
+}
+
+
+/* ---------- CHECK-IN ---------- */
+
+/* Wrapper around the question and the four options (no style needed yet) */
+.time-options {
+}
+
+/* One option: 15 / 30 / 45 / 60 min (a label, made a box) */
+.time-option {
+  display: inline-block; /* so top/bottom padding takes space */
+  border: 2px solid grey;
   border-radius: 8px;
-  font-size: 15px;
+  padding: 8px 12px;
+  margin: 4px;
+  cursor: pointer;
 }
 
-.reset {
+/* The chosen option: same element has both classes, so NO space between them */
+.time-option.selected {
+  border-color: #15965f;
+  background: #e3f5ed;
+}
+
+
+/* ---------- TOPICS ---------- */
+
+/* Row with Clear list, Restore list, Reverse order */
+.topic-tools {
+  display: flex;
+  gap: 8px; /* space between the buttons */
+  margin-bottom: 12px;
+}
+
+/* The list: no bullets, no indent, rows stacked with a gap */
+.topic-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* One row: checkbox, title, badge, Start */
+.topic-row {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #d9e3e5;
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+
+.topic-check {
+  cursor: pointer;
+}
+
+/* Title takes the free space, so badge and Start sit on the right */
+.topic-title {
+  flex: 1;
+}
+
+/* Status badge: a pill. It always has words, never colour alone. */
+.status {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: bold;
+}
+.status-done {
+  background: #e3f5ed;
+  color: #0f7a4d;
+}
+.status-progress {
+  background: #fff3d6;
+  color: #8a5a00;
+}
+.status-todo {
+  background: #eef1f2;
+  color: #5b6b73;
+}
+.status-unknown {
+  background: #f4f7f6;
+  color: #5b6b73;
+  border: 1px dashed #5b6b73;
+}
+
+/* Shown instead of rows when the list is empty */
+.topic-empty {
+  list-style: none;
+  padding: 16px;
+  color: #5b6b73;
+  background: #ffffff;
+  border: 1px dashed #d9e3e5;
+  border-radius: 10px;
+}
+
+
+/* ---------- BUTTONS (see the BUTTON MAP at the top) ---------- */
+
+/* Green filled */
+.btn-primary {
+  background: #15965f;
+  color: white; /* buttons do not inherit colour */
+  border: none;
+  padding: 12px 24px;
+}
+.btn-primary:disabled {
+  background: #9bb8b0; /* looks blocked */
+  cursor: not-allowed;
+}
+
+/* Smaller version, for the Start button inside a row */
+.btn-small {
+  padding: 8px 16px;
+  border-radius: 6px;
+}
+
+/* Extra for the Save plan button only */
+.save-btn {
+  margin-top: 8px;
+  border-radius: 8px;
+}
+
+/* White with a green border */
+.btn-outline {
   background: white;
   color: #15965f;
   border: 2px solid #15965f;
@@ -178,20 +317,20 @@
   font-weight: bold;
   cursor: pointer;
 }
-.card label {
-  border-radius: 8px;
-  border: 2px solid grey;
-  padding: 8px 12px;
-  margin: 4px;
-  cursor: pointer;
-  display: inline-block
+.btn-outline:disabled {
+  color: #9bb8b0;
+  border-color: #9bb8b0;
+  cursor: not-allowed;
 }
-.card .save
-{
-  margin-top: 8px;
-  border-radius: 8px;
-}
-.card label.selected {
-  border-color: #15965f;
-  background: #e3f5ed;
+
+/* Invisible button that holds a track's icon and name */
+.card-select-btn {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 0;
 }
