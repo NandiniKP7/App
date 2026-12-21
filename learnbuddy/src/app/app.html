@@ -153,8 +153,13 @@
         <button class="btn-outline" (click)="reverseList()">Reverse order</button>
       </div>
       <ul class="topic-list">
-        @for (topic of topicsList; track topic.id) {
-          <li class="topic-row">
+        @for (
+          topic of topicsList;
+          track topic.id;
+          let n= $index, even=$even, odd=$odd, first=$first ,last=$last, count=$count
+        ) {
+          <li [class.topic-row-even]="even" class="topic-row">
+            <span class="num" [attr.title]="'Topic ' + (n + 1) + ' of ' + count">{{ n + 1 }}</span>
             <input
               class="topic-check"
               type="checkbox"
@@ -181,6 +186,13 @@
             <!-- Start: only for topics that are not done -->
             @if (topic.status !== 'done') {
               <button type="button" class="btn-primary btn-small">Start</button>
+            }
+            @if (first && last) {
+              <button class="tag">OnlyTopic</button>
+            } @else if (first) {
+              <button class="tag">First</button>
+            } @else if (last) {
+              <button class="tag">Last</button>
             }
           </li>
         }

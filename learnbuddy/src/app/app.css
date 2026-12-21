@@ -29,7 +29,6 @@
    .topic-empty                   message when the list is empty
    ===================================================================== */
 
-
 /* ---------- PAGE FRAME ---------- */
 
 /* The outer box that holds the sidebar and the main area */
@@ -44,7 +43,6 @@
   background: #f4f7f6;
   padding: 32px;
 }
-
 
 /* ---------- HERO (teal card) ---------- */
 
@@ -102,7 +100,6 @@
   font-weight: bold;
 }
 
-
 /* ---------- MY LEARNING ---------- */
 
 .learning {
@@ -134,7 +131,6 @@
   gap: 16px;
   margin-top: 16px;
 }
-
 
 /* ---------- BOXES: track cards and the check-in box share one look ---------- */
 
@@ -181,7 +177,6 @@
   background: #15965f;
 }
 
-
 /* ---------- CHECK-IN ---------- */
 
 /* Wrapper around the question and the four options (no style needed yet) */
@@ -203,7 +198,6 @@
   border-color: #15965f;
   background: #e3f5ed;
 }
-
 
 /* ---------- TOPICS ---------- */
 
@@ -236,10 +230,34 @@
   padding: 12px 16px;
 }
 
+.topic-row.topic-row-even {
+  background: #eef6f4;
+}
 .topic-check {
   cursor: pointer;
 }
 
+.num {
+  width: 28px;
+  height: 28px;
+  border-radius :50%;
+  background: #0e3441;
+  color: #e3f5ed;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.tag {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: 1px solid #d9e3e5;
+  border-radius: 4px;
+  padding: 2px 6px;
+  background: #ffffff;
+  color: #5b6b73;
+}
 /* Title takes the free space, so badge and Start sit on the right */
 .topic-title {
   flex: 1;
@@ -279,7 +297,6 @@
   border: 1px dashed #d9e3e5;
   border-radius: 10px;
 }
-
 
 /* ---------- BUTTONS (see the BUTTON MAP at the top) ---------- */
 

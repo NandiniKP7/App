@@ -18,6 +18,7 @@ export class App {
   sessionsDone = 6;
   sessionsTotal = 76;
   topicsList: Topic[] = [...STARTER_TOPICS];
+  //topicsList: Topic[] = [STARTER_TOPICS[0]];
   // angularProgress = Math.round((6 / 76) * 100);
   angularProgress = 0;
   isDone = false;
