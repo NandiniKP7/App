@@ -233,9 +233,7 @@
 .topic-row.topic-row-even {
   background: #eef6f4;
 }
-.topic-check {
-  cursor: pointer;
-}
+
 
 .num {
   width: 28px;
@@ -258,35 +256,9 @@
   background: #ffffff;
   color: #5b6b73;
 }
-/* Title takes the free space, so badge and Start sit on the right */
-.topic-title {
-  flex: 1;
-}
 
-/* Status badge: a pill. It always has words, never colour alone. */
-.status {
-  padding: 4px 12px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: bold;
-}
-.status-done {
-  background: #e3f5ed;
-  color: #0f7a4d;
-}
-.status-progress {
-  background: #fff3d6;
-  color: #8a5a00;
-}
-.status-todo {
-  background: #eef1f2;
-  color: #5b6b73;
-}
-.status-unknown {
-  background: #f4f7f6;
-  color: #5b6b73;
-  border: 1px dashed #5b6b73;
-}
+
+
 
 /* Shown instead of rows when the list is empty */
 .topic-empty {

@@ -1,0 +1,51 @@
+:host {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+}
+/* Title takes the free space, so badge and Start sit on the right */
+.topic-title {
+  flex: 1;
+}
+.topic-check {
+  cursor: pointer;
+}
+
+/* Status badge: a pill. It always has words, never colour alone. */
+.status {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: bold;
+}
+.status-done {
+  background: #e3f5ed;
+  color: #0f7a4d;
+}
+.status-progress {
+  background: #fff3d6;
+  color: #8a5a00;
+}
+.status-todo {
+  background: #eef1f2;
+  color: #5b6b73;
+}
+.status-unknown {
+  background: #f4f7f6;
+  color: #5b6b73;
+  border: 1px dashed #5b6b73;
+}
+/* Green filled */
+.btn-primary {
+  background: #15965f;
+  color: white; /* buttons do not inherit colour */
+  border: none;
+  padding: 12px 24px;
+}
+
+/* Smaller version, for the Start button inside a row */
+.btn-small {
+  padding: 8px 16px;
+  border-radius: 6px;
+}

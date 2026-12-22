@@ -1,0 +1,22 @@
+<input class="topic-check" type="checkbox" [attr.aria-label]="'Select ' + name()" />
+<span class="topic-title">{{ name() }}</span>
+
+<!-- badge: one word per status; @default catches anything unexpected -->
+@switch (status()) {
+  @case ('done') {
+    <span class="status status-done">Done</span>
+  }
+  @case ('in-progress') {
+    <span class="status status-progress">In Progress</span>
+  }
+  @case ('todo') {
+    <span class="status status-todo">Todo</span>
+  }
+  @default {
+    <span class="status status-unknown">unknown</span>
+  }
+}
+<!-- Start: only for topics that are not done -->
+@if (status() !== 'done') {
+  <button type="button" class="btn-primary btn-small">Start</button>
+}

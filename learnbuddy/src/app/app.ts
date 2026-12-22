@@ -2,9 +2,10 @@ import { Component } from '@angular/core';
 import { Sidebar } from './sidebar/sidebar';
 import { FormsModule } from '@angular/forms';
 import { STARTER_TOPICS, Topic } from './topics';
+import { TopicCard } from './topic-card/topic-card';
 
 @Component({
-  imports: [Sidebar, FormsModule],
+  imports: [Sidebar, FormsModule,TopicCard],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

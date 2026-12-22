@@ -160,33 +160,7 @@
         ) {
           <li [class.topic-row-even]="even" class="topic-row">
             <span class="num" [attr.title]="'Topic ' + (n + 1) + ' of ' + count">{{ n + 1 }}</span>
-            <input
-              class="topic-check"
-              type="checkbox"
-              [attr.aria-label]="'Select ' + topic.title"
-            />
-            <span class="topic-title">{{ topic.title }}</span>
-
-            <!-- badge: one word per status; @default catches anything unexpected -->
-            @switch (topic.status) {
-              @case ('done') {
-                <span class="status status-done">Done</span>
-              }
-              @case ('in-progress') {
-                <span class="status status-progress">In Progress</span>
-              }
-              @case ('todo') {
-                <span class="status status-todo">Todo</span>
-              }
-              @default {
-                <span class="status status-unknown">unknown</span>
-              }
-            }
-
-            <!-- Start: only for topics that are not done -->
-            @if (topic.status !== 'done') {
-              <button type="button" class="btn-primary btn-small">Start</button>
-            }
+            <app-topic-card [name]="topic.title" [status]="topic.status" />
             @if (first && last) {
               <button class="tag">OnlyTopic</button>
             } @else if (first) {
