@@ -160,7 +160,7 @@
         ) {
           <li [class.topic-row-even]="even" class="topic-row">
             <span class="num" [attr.title]="'Topic ' + (n + 1) + ' of ' + count">{{ n + 1 }}</span>
-            <app-topic-card [name]="topic.title" [status]="topic.status" />
+            <app-topic-card [name]="topic.title" [minutes]="topic.minutes" [level]="topic.level" [status]="topic.status" />
             @if (first && last) {
               <button class="tag">OnlyTopic</button>
             } @else if (first) {

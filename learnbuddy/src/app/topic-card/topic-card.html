@@ -1,6 +1,8 @@
 <input class="topic-check" type="checkbox" [attr.aria-label]="'Select ' + name()" />
+<span class="topic-main">
 <span class="topic-title">{{ name() }}</span>
-
+<span class="meta">{{minutes()>0? minutes()+' min':'No estimate'}} .{{difficulty()}}</span>
+</span>
 <!-- badge: one word per status; @default catches anything unexpected -->
 @switch (status()) {
   @case ('done') {

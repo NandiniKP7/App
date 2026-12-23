@@ -1,5 +1,9 @@
-import { Component, input } from '@angular/core';
+import { Component, input, numberAttribute } from '@angular/core';
 
+export function tidy(value:string):string
+{
+   return value.trim().toLowerCase()
+}
 @Component({
   imports: [],
   selector: 'app-topic-card',
@@ -7,6 +11,8 @@ import { Component, input } from '@angular/core';
   templateUrl: './topic-card.html',
 })
 export class TopicCard {
-  name =input('')
-  status=input('todo')
+  name =input.required<string>()
+  status=input('todo',{transform:tidy})
+  minutes=input(0, {transform:numberAttribute})
+  difficulty=input('Easy',{alias: 'level'})
 }
