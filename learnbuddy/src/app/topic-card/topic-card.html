@@ -20,5 +20,9 @@
 }
 <!-- Start: only for topics that are not done -->
 @if (status() !== 'done') {
-  <button type="button" class="btn-primary btn-small">Start</button>
+  <button type="button" class="btn-primary btn-small" [attr.aria-label]="'start ' + name()" (click)="this.started.emit(this.topicId())">Start</button>
+  <button type="button" class="btn-outline" [attr.aria-label]="'complete ' + name()" (click)="this.completed.emit(this.topicId())">Complete</button>
+}
+@else {
+ <button type="button" [attr.aria-label]="'review ' + name()" class="btn-outline" (click)="this.reviwed.emit(this.topicId())">Review</button>
 }

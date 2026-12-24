@@ -60,3 +60,22 @@
   font-size: 12px;
   color: #5b6b73;
 }
+
+/* White with a green border (Complete, Review).
+   Smaller padding than Start: the 2px border adds height, so heights match. */
+.btn-outline {
+  background: white;
+  color: #15965f;
+  border: 2px solid #15965f;
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Visible ring when a button is reached with the keyboard (Tab) */
+.btn-primary:focus-visible,
+.btn-outline:focus-visible {
+  outline: 3px solid #0e3441;
+  outline-offset: 2px;
+}

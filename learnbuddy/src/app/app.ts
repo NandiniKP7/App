@@ -77,4 +77,20 @@ export class App {
     //this.topicsList=this.topicsList.sort((a,b)=>b.id-a.id)
     this.topicsList = [...this.topicsList].reverse();
   }
+  lastAction="Nothing yet"
+  startedAction(id:number)
+  {
+    const topic=this.topicsList.find(t=>t.id===id)
+    this.lastAction='Started:'+(topic? topic.title:'Unknown Topic'+id)
+  }
+  reviewedAction(id:number)
+  {
+    const topic=this.topicsList.find(t=>t.id===id)
+      this.lastAction='Reviewed:'+(topic? topic.title:'Unknown Topic'+id)
+  }
+  completeAction(id:number)
+  {
+    const topic=this.topicsList.find(t=>t.id===id)
+      this.lastAction='Complete:'+(topic? topic.title:'Unknown Topic'+id)
+  }
 }

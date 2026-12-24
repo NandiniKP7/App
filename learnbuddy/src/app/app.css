@@ -323,3 +323,10 @@
   gap: 1px;
   padding: 0;
 }
+
+/* "Last action: ..." line under the topic list */
+.action-line {
+  margin: 12px 0 0;
+  color: #5b6b73;
+  font-size: 14px;
+}
