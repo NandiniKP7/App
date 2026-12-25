@@ -1,11 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { Sidebar } from './sidebar/sidebar';
 import { FormsModule } from '@angular/forms';
 import { STARTER_TOPICS, Topic } from './topics';
 import { TopicCard } from './topic-card/topic-card';
 
 @Component({
-  imports: [Sidebar, FormsModule,TopicCard],
+  imports: [Sidebar, FormsModule, TopicCard],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -15,7 +15,7 @@ export class App {
   tagline = 'Learn · Practice · Improve';
   learnerName = 'Nandini';
   todayLabel = 'Monday, 14 December 2026';
-  selectedTrack = 'Angular';
+  selectedTrack = signal<string>('Angular');
   sessionsDone = 6;
   sessionsTotal = 76;
   topicsList: Topic[] = [...STARTER_TOPICS];
@@ -41,7 +41,7 @@ export class App {
   searchText: string = '';
 
   getSelectedCard(value: string) {
-    this.selectedTrack = value;
+    this.selectedTrack.set(value);
   }
   onSearch(event: Event): void {
     this.searchText = (event.target as HTMLInputElement).value;
@@ -54,7 +54,7 @@ export class App {
   }
   clearText() {
     this.searchText = '';
-    this.selectedTrack = 'Angular';
+    this.selectedTrack.set('Angular');
   }
   binding: number = 30;
   saveNumber: number = 30;
@@ -64,33 +64,52 @@ export class App {
       this.saveNumber = this.binding;
     }
   }
-  clearList()
-  {
-    this.topicsList=[]
+  clearList() {
+    this.topicsList = [];
+    this.selectedId.set(null);
   }
-  restoreList()
-  {
-    this.topicsList=[...STARTER_TOPICS];
+  restoreList() {
+    this.topicsList = [...STARTER_TOPICS];
+    this.selectedId.set(1);
   }
-  reverseList()
-  {
+  reverseList() {
     //this.topicsList=this.topicsList.sort((a,b)=>b.id-a.id)
     this.topicsList = [...this.topicsList].reverse();
+    this.selectedId.set(this.topicsList.length);
   }
-  lastAction="Nothing yet"
-  startedAction(id:number)
-  {
-    const topic=this.topicsList.find(t=>t.id===id)
-    this.lastAction='Started:'+(topic? topic.title:'Unknown Topic'+id)
+  lastAction = 'Nothing yet';
+  startedAction(id: number) {
+    const topic = this.topicsList.find((t) => t.id === id);
+    this.lastAction = 'Started:' + (topic ? topic.title : 'Unknown Topic' + id);
   }
-  reviewedAction(id:number)
-  {
-    const topic=this.topicsList.find(t=>t.id===id)
-      this.lastAction='Reviewed:'+(topic? topic.title:'Unknown Topic'+id)
+  reviewedAction(id: number) {
+    const topic = this.topicsList.find((t) => t.id === id);
+    this.lastAction = 'Reviewed:' + (topic ? topic.title : 'Unknown Topic' + id);
   }
-  completeAction(id:number)
-  {
-    const topic=this.topicsList.find(t=>t.id===id)
-      this.lastAction='Complete:'+(topic? topic.title:'Unknown Topic'+id)
+  completeAction(id: number) {
+    const topic = this.topicsList.find((t) => t.id === id);
+    this.lastAction = 'Complete:' + (topic ? topic.title : 'Unknown Topic' + id);
+  }
+  selectedId = signal<number | null>(1);
+  selectedName(): string {
+    const row = this.topicsList.find((t) => t.id === this.selectedId());
+    return row ? row.title : 'undefined';
+  }
+  // selectNext() {
+  //   const currentVal = this.selectedId(); // to get current value
+  //   if (this.topicsList.length >0 && currentVal!=null&& currentVal < this.topicsList.length) {
+  //     this.selectedId.set(currentVal + 1);
+  //   } else {
+  //     this.selectedId.set(1);
+  //   }
+  // }
+  selectNext(): void {
+    const ids = this.topicsList.map((t) => t.id);
+    if (ids.length === 0) {
+      this.selectedId.set(null);
+    }
+    const current = this.selectedId();
+    const at = current === null ? -1 : ids.indexOf(current);
+    this.selectedId.set(ids[(at + 1) % ids.length]);
   }
 }

@@ -16,7 +16,7 @@
         Welcome back,<strong>{{ learnerName }}</strong>
       </p>
       <p>
-        Selected track:<span class="hero-track-badge">{{ selectedTrack }}</span>
+        Selected track:<span class="hero-track-badge">{{ selectedTrack() }}</span>
       </p>
       <p>{{ sessionsDone }} of {{ sessionsTotal }} sessions done</p>
       <p>{{ sessionsTotal - sessionsDone }} sessions left</p>
@@ -57,7 +57,7 @@
              clamp: keeps the number between 0 and 100 -->
         <div
           class="track-card"
-          [class.selected]="selectedTrack === 'Angular'"
+          [class.selected]="selectedTrack() === 'Angular'"
           [class]="state(clamp(angularProgress))"
         >
           <h3>
@@ -87,7 +87,7 @@
         <!-- TypeScript card, the same parts with its own number -->
         <div
           class="track-card"
-          [class.selected]="selectedTrack === 'TypeScript'"
+          [class.selected]="selectedTrack()=== 'TypeScript'"
           [class]="state(clamp(typeScriptProgress))"
         >
           <h3>
@@ -114,7 +114,7 @@
           </button>
         </div>
       </div>
-      <p>Selected:{{ selectedTrack }}</p>
+      <p>Selected:{{ selectedTrack() }}</p>
 
       <!-- check-in: pick minutes (draft = binding), Save copies it to saveNumber -->
       <h3>Today's check-in:</h3>
@@ -151,14 +151,22 @@
         <button class="btn-outline" (click)="clearList()">Clear list</button>
         <button class="btn-outline" (click)="restoreList()">Restore list</button>
         <button class="btn-outline" (click)="reverseList()">Reverse order</button>
+        <button class="btn-outline" [disabled]="this.topicsList.length==0?'true':false"   (click)="selectNext()">Select Next</button>
       </div>
+      <p>Selected: {{selectedName()}}</p>
       <ul class="topic-list">
         @for (
           topic of topicsList;
           track topic.id;
           let n= $index, even=$even, odd=$odd, first=$first ,last=$last, count=$count
         ) {
-          <li [class.topic-row-even]="even" class="topic-row">
+          
+          <li
+            [class.topic-row-even]="even"
+            class="topic-row"
+            [class.selected]="topic.id === selectedId()"
+            [attr.aria-current]="topic.id === selectedId()? 'true': null"
+          >
             <span class="num" [attr.title]="'Topic ' + (n + 1) + ' of ' + count">{{ n + 1 }}</span>
             <app-topic-card
               [topicId]="topic.id"

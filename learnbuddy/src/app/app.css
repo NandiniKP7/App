@@ -234,11 +234,10 @@
   background: #eef6f4;
 }
 
-
 .num {
   width: 28px;
   height: 28px;
-  border-radius :50%;
+  border-radius: 50%;
   background: #0e3441;
   color: #e3f5ed;
   display: inline-flex;
@@ -256,9 +255,6 @@
   background: #ffffff;
   color: #5b6b73;
 }
-
-
-
 
 /* Shown instead of rows when the list is empty */
 .topic-empty {
@@ -329,4 +325,8 @@
   margin: 12px 0 0;
   color: #5b6b73;
   font-size: 14px;
+}
+.topic-row.selected {
+  border-color: #15965f;
+  box-shadow: 0 0 0 2px #15965f;
 }
