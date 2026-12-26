@@ -1,7 +1,9 @@
 <input class="topic-check" type="checkbox" [attr.aria-label]="'Select ' + name()" />
 <span class="topic-main">
-<span class="topic-title">{{ name() }}</span>
-<span class="meta">{{minutes()>0? minutes()+' min':'No estimate'}} .{{difficulty()}}</span>
+  <span class="topic-title">{{ name() }}</span>
+  <span class="meta"
+    >{{ minutes() > 0 ? minutes() + ' min' : 'No estimate' }} .{{ difficulty() }}</span
+  >
 </span>
 <!-- badge: one word per status; @default catches anything unexpected -->
 @switch (status()) {
@@ -20,9 +22,38 @@
 }
 <!-- Start: only for topics that are not done -->
 @if (status() !== 'done') {
-  <button type="button" class="btn-primary btn-small" [attr.aria-label]="'start ' + name()" (click)="this.started.emit(this.topicId())">Start</button>
-  <button type="button" class="btn-outline" [attr.aria-label]="'complete ' + name()" (click)="this.completed.emit(this.topicId())">Complete</button>
+  <button
+    type="button"
+    class="btn-primary btn-small"
+    [attr.aria-label]="'start ' + name()"
+    (click)="this.started.emit(this.topicId())"
+  >
+    Start
+  </button>
+  <button
+    type="button"
+    class="btn-outline"
+    [attr.aria-label]="'complete ' + name()"
+    (click)="this.completed.emit(this.topicId())"
+  >
+    Complete
+  </button>
+} @else {
+  <button
+    type="button"
+    [attr.aria-label]="'review ' + name()"
+    class="btn-outline"
+    (click)="this.reviwed.emit(this.topicId())"
+  >
+    Review
+  </button>
 }
-@else {
- <button type="button" [attr.aria-label]="'review ' + name()" class="btn-outline" (click)="this.reviwed.emit(this.topicId())">Review</button>
-}
+<button
+  type="button"
+  class="fav"
+  [attr.aria-pressed]="isFavorite()"
+  [attr.aria-label]="'Favorite ' + name()"
+  (click)="favoriteToggled.emit(topicId())"
+>
+  {{ isFavorite() ? '★' : '☆' }}
+</button>

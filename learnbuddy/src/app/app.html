@@ -151,12 +151,14 @@
         <button class="btn-outline" (click)="clearList()">Clear list</button>
         <button class="btn-outline" (click)="restoreList()">Restore list</button>
         <button class="btn-outline" (click)="reverseList()">Reverse order</button>
-        <button class="btn-outline" [disabled]="this.topicsList.length==0?'true':false"   (click)="selectNext()">Select Next</button>
+        <button class="btn-outline" [disabled]="this.topicsList().length<=0?'true':false"   (click)="selectNext()">Select Next</button>
+        <button class="btn-outline" (click)="sortByTime()">Sort By Time</button>
       </div>
+      <p>{{topicsList().length}} Topics: {{favoriteIds().length}} {{favoriteIds().length === 1 ? 'Favorite' : 'Favorites'}}</p>
       <p>Selected: {{selectedName()}}</p>
       <ul class="topic-list">
         @for (
-          topic of topicsList;
+          topic of topicsList();
           track topic.id;
           let n= $index, even=$even, odd=$odd, first=$first ,last=$last, count=$count
         ) {
@@ -166,6 +168,7 @@
             class="topic-row"
             [class.selected]="topic.id === selectedId()"
             [attr.aria-current]="topic.id === selectedId()? 'true': null"
+          
           >
             <span class="num" [attr.title]="'Topic ' + (n + 1) + ' of ' + count">{{ n + 1 }}</span>
             <app-topic-card
@@ -177,6 +180,8 @@
               (started)="startedAction($event)"
               (reviwed)="reviewedAction($event)"
               (completed)="completeAction($event)"
+              (favoriteToggled)="toggleFavorite($event)"
+              [isFavorite]="this.favoriteIds().includes(topic.id)? true:false"
             />
             @if (first && last) {
               <button class="tag">OnlyTopic</button>
@@ -187,7 +192,7 @@
             }
           </li>
         }
-        @if (topicsList.length <= 0) {
+        @if (topicsList().length <= 0) {
           <li class="topic-empty">No topics</li>
         }
       </ul>

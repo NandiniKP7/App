@@ -18,7 +18,7 @@ export class App {
   selectedTrack = signal<string>('Angular');
   sessionsDone = 6;
   sessionsTotal = 76;
-  topicsList: Topic[] = [...STARTER_TOPICS];
+  topicsList = signal<Topic[]>([...STARTER_TOPICS]);
   //topicsList: Topic[] = [STARTER_TOPICS[0]];
   // angularProgress = Math.round((6 / 76) * 100);
   angularProgress = 0;
@@ -65,34 +65,35 @@ export class App {
     }
   }
   clearList() {
-    this.topicsList = [];
+    this.topicsList.set([]);
     this.selectedId.set(null);
   }
   restoreList() {
-    this.topicsList = [...STARTER_TOPICS];
+    this.topicsList.set([...STARTER_TOPICS]);
     this.selectedId.set(1);
   }
   reverseList() {
     //this.topicsList=this.topicsList.sort((a,b)=>b.id-a.id)
-    this.topicsList = [...this.topicsList].reverse();
-    this.selectedId.set(this.topicsList.length);
+    this.topicsList.set([...this.topicsList()].reverse());
   }
   lastAction = 'Nothing yet';
   startedAction(id: number) {
-    const topic = this.topicsList.find((t) => t.id === id);
+    const topic = this.topicsList().find((t) => t.id === id);
     this.lastAction = 'Started:' + (topic ? topic.title : 'Unknown Topic' + id);
+   this.topicsList.update((list) => list.map((t) => (t.id === id ? { ...t, status: 'in-progress' } : t)));
   }
   reviewedAction(id: number) {
-    const topic = this.topicsList.find((t) => t.id === id);
+    const topic = this.topicsList().find((t) => t.id === id);
     this.lastAction = 'Reviewed:' + (topic ? topic.title : 'Unknown Topic' + id);
   }
   completeAction(id: number) {
-    const topic = this.topicsList.find((t) => t.id === id);
+    const topic = this.topicsList().find((t) => t.id === id);
     this.lastAction = 'Complete:' + (topic ? topic.title : 'Unknown Topic' + id);
+    this.topicsList.update(list=>list.map((t)=>(t.id==id? {...t,status:'done'}:t)))
   }
   selectedId = signal<number | null>(1);
   selectedName(): string {
-    const row = this.topicsList.find((t) => t.id === this.selectedId());
+    const row = this.topicsList().find((t) => t.id === this.selectedId());
     return row ? row.title : 'undefined';
   }
   // selectNext() {
@@ -104,12 +105,23 @@ export class App {
   //   }
   // }
   selectNext(): void {
-    const ids = this.topicsList.map((t) => t.id);
+    const ids = this.topicsList().map((t) => t.id);
     if (ids.length === 0) {
       this.selectedId.set(null);
     }
     const current = this.selectedId();
     const at = current === null ? -1 : ids.indexOf(current);
     this.selectedId.set(ids[(at + 1) % ids.length]);
+  }
+  sortByTime(): void {
+    //this.topicsList.set([...this.topicsList()].sort((a,b)=>a.minutes-b.minutes))
+    this.topicsList.update((list) => [...list].sort((a, b) => a.minutes - b.minutes));
+  }
+  favoriteIds = signal<number[]>([]);
+  toggleFavorite(id: number) {
+    const topic = this.topicsList().find((t) => t.id === id);
+    this.favoriteIds.update((list) =>
+      list.includes(id) ? list.filter((r) => r !== id) : [...list, id],
+    );
   }
 }

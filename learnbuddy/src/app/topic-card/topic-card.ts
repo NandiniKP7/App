@@ -1,4 +1,4 @@
-import { Component, input, numberAttribute, output } from '@angular/core';
+import { Component, input, numberAttribute, output, signal } from '@angular/core';
 
 export function tidy(value:string):string
 {
@@ -19,4 +19,6 @@ export class TopicCard {
   started=output<number>()
   completed=output<number>()
   reviwed=output<number>()
+  isFavorite=input<boolean>(false)
+  favoriteToggled=output<number>()
 }

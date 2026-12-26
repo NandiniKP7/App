@@ -79,3 +79,14 @@
   outline: 3px solid #0e3441;
   outline-offset: 2px;
 }
+
+.fav {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: #5b6b73;
+}
+.fav[aria-pressed='true'] {
+  color: #15965f;
+}
