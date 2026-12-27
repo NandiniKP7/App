@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { Sidebar } from './sidebar/sidebar';
 import { FormsModule } from '@angular/forms';
 import { STARTER_TOPICS, Topic } from './topics';
@@ -80,7 +80,9 @@ export class App {
   startedAction(id: number) {
     const topic = this.topicsList().find((t) => t.id === id);
     this.lastAction = 'Started:' + (topic ? topic.title : 'Unknown Topic' + id);
-   this.topicsList.update((list) => list.map((t) => (t.id === id ? { ...t, status: 'in-progress' } : t)));
+    this.topicsList.update((list) =>
+      list.map((t) => (t.id === id ? { ...t, status: 'in-progress' } : t)),
+    );
   }
   reviewedAction(id: number) {
     const topic = this.topicsList().find((t) => t.id === id);
@@ -89,7 +91,7 @@ export class App {
   completeAction(id: number) {
     const topic = this.topicsList().find((t) => t.id === id);
     this.lastAction = 'Complete:' + (topic ? topic.title : 'Unknown Topic' + id);
-    this.topicsList.update(list=>list.map((t)=>(t.id==id? {...t,status:'done'}:t)))
+    this.topicsList.update((list) => list.map((t) => (t.id == id ? { ...t, status: 'done' } : t)));
   }
   selectedId = signal<number | null>(1);
   selectedName(): string {
@@ -124,4 +126,13 @@ export class App {
       list.includes(id) ? list.filter((r) => r !== id) : [...list, id],
     );
   }
+  doneCount = computed(() => this.topicsList().filter((t) => t.status === 'done').length);
+  inProgressCount = computed(
+    () => this.topicsList().filter((t) => t.status === 'in-progress').length,
+  );
+  notStartedCount = computed(() => this.topicsList().length - this.doneCount() - this.inProgressCount());
+  percentDone = computed(() => {
+    const total = this.topicsList().length;
+    return total === 0 ? 0 : Math.round((this.doneCount() / total) * 100);
+  });
 }

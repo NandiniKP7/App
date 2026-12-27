@@ -330,3 +330,29 @@
   border-color: #15965f;
   box-shadow: 0 0 0 2px #15965f;
 }
+div.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+div.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: #ffffff;
+  border: 1px solid #d9e3e5;
+  border-radius: 12px;
+  padding: 16px 20px;
+  color: #10243a;
+}
+
+.tile-num {
+  font-size: 32px;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+.tile-label {
+  font-size: 14px;
+  color: #5b6b73;
+}
