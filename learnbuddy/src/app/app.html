@@ -146,20 +146,25 @@
       </div>
 
       <!-- topics: the list built with @for, @switch, @if -->
+      <!-- UI: the 4 white tiles row: Completed | In Progress | Not Started | Done % (with the green bar). Numbers come from doneCount(), inProgressCount(), notStartedCount(), percentDone() in app.ts -->
       <div class="tiles">
         <div class="tile">
+          <!-- UI: tile 1, "Completed" number -->
           <span class="tile-num">{{ doneCount() }}</span>
           <span class="tile-label">Completed</span>
         </div>
         <div class="tile">
+          <!-- UI: tile 2, "In Progress" number -->
           <span class="tile-num">{{ inProgressCount() }}</span>
           <span class="tile-label">In Progress</span>
         </div>
         <div class =tile>
+          <!-- UI: tile 3, "Not Started" number -->
           <span class="tile-num">{{ notStartedCount() }}</span>
           <span class="tile-label">Not Started</span>
         </div>
         <div class =tile>
+          <!-- UI: tile 4, "Done" percent, with the green progress bar below it -->
           <span class="tile-num">{{ percentDone()}}%</span>
           <span class="tile-label">Done</span>
           <div
@@ -175,7 +180,9 @@
         </div>
       </div>
 
+      <!-- UI: the heading "Topics" -->
       <h3>Topics</h3>
+      <!-- UI: button row 1: Clear list | Restore list | Reverse order | Select Next | Sort By Time -->
       <div class="topic-tools">
         <button class="btn-outline" (click)="clearList()">Clear list</button>
         <button class="btn-outline" (click)="restoreList()">Restore list</button>
@@ -189,24 +196,39 @@
         </button>
         <button class="btn-outline" (click)="sortByTime()">Sort By Time</button>
       </div>
+      <!-- UI: the grey count line: "N Topics: N Favorites" -->
       <p>
         {{ topicsList().length }} Topics: {{ favoriteIds().length }}
         {{ favoriteIds().length === 1 ? 'Favorite' : 'Favorites' }}
       </p>
+      <!-- UI: the line "Selected: <topic title>" above the second button row -->
       <p>Selected: {{ selectedName() }}</p>
+      <!-- UI: button row 2 (the action bar), left to right: Start Lesson | Pause | Mark complete | Remove Selected | Add topic | Hide done topics -->
+      <div class="topic-tools">
+        <button class="btn-outline" [disabled]="selectedTopicStartLessonStatus()" (click)="startLesson()">Start Lesson</button>
+        <button class="btn-outline" [disabled]="selectedTopicPauseLessonStatus()" (click)="pauseLesson()">Pause</button>
+        <button class="btn-outline" [disabled]="selectedTopicMarkCompleteStatus()"(click)="markComplete()">Mark complete</button>
+        <button class="btn-outline" [disabled]="selectedTopicRemoveStatus()" (click)="removeSelected()">Remove Selected</button>
+        <button class="btn-outline spaced" (click)="addTopic()">Add topic</button>
+        <button class="btn-outline" [attr.aria-pressed]="isHiding()" (click)="hideDoneTopics()">Hide done topics</button>
+      </div>
+      <!-- UI: the list of topic rows, one <li> per topic -->
       <ul class="topic-list">
         @for (
-          topic of topicsList();
+          topic of visibleTopics();
           track topic.id;
           let n= $index, even=$even, odd=$odd, first=$first ,last=$last, count=$count
         ) {
+          <!-- UI: one row; the green ring (class selected) marks the selected row -->
           <li
             [class.topic-row-even]="even"
             class="topic-row"
             [class.selected]="topic.id === selectedId()"
             [attr.aria-current]="topic.id === selectedId() ? 'true' : null"
           >
+            <!-- UI: the dark circle with the row number at the left of the row -->
             <span class="num" [attr.title]="'Topic ' + (n + 1) + ' of ' + count">{{ n + 1 }}</span>
+            <!-- UI: the middle of the row (code in topic-card folder): checkbox, title, "minutes · level", status badge, Start / Complete (or Review), Details, star -->
             <app-topic-card
               [topicId]="topic.id"
               [name]="topic.title"
@@ -219,6 +241,7 @@
               (favoriteToggled)="toggleFavorite($event)"
               [isFavorite]="this.favoriteIds().includes(topic.id) ? true : false"
             />
+            <!-- UI: the small tag at the right end of the row: OnlyTopic / First / Last -->
             @if (first && last) {
               <button class="tag">OnlyTopic</button>
             } @else if (first) {
@@ -228,11 +251,14 @@
             }
           </li>
         }
+        <!-- UI: the "No topics" message shown when the list is empty -->
         @if (topicsList().length <= 0) {
           <li class="topic-empty">No topics</li>
         }
+      
       </ul>
-      <p class="action-line">Last action: {{ lastAction }}</p>
+      <!-- UI: the grey line at the very bottom: "Last action: ..." -->
+      <p class="action-line">Last action: {{ lastAction }} · Actions so far: {{ actionCount() }}</p>
     </section>
   </main>
 </div>
