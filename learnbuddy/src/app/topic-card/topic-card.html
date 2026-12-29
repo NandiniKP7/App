@@ -1,9 +1,7 @@
 <input class="topic-check" type="checkbox" [attr.aria-label]="'Select ' + name()" />
 <span class="topic-main">
   <span class="topic-title">{{ name() }}</span>
-  <span class="meta"
-    >{{ minutes() > 0 ? minutes() + ' min' : 'No estimate' }} .{{ difficulty() }}</span
-  >
+  <span class="meta">{{ meta() }} </span>
 </span>
 <!-- badge: one word per status; @default catches anything unexpected -->
 @switch (status()) {
@@ -50,6 +48,15 @@
 }
 <button
   type="button"
+  [attr.aria-expanded]="details()"
+  [attr.aria-label]="'details ' + name()"
+  class="details-toggle"
+  (click)="this.detailsVisible(topicId())"
+>
+  {{ details() ? 'Hide' : 'Details' }}
+</button>
+<button
+  type="button"
   class="fav"
   [attr.aria-pressed]="isFavorite()"
   [attr.aria-label]="'Favorite ' + name()"
@@ -57,3 +64,6 @@
 >
   {{ isFavorite() ? '★' : '☆' }}
 </button>
+@if (details()) {
+  <p class="details">{{ detail() }}</p>
+}

@@ -3,6 +3,8 @@
   flex: 1;
   align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
+  
 }
 /* Title takes the free space, so badge and Start sit on the right */
 .topic-title {
@@ -89,4 +91,26 @@
 }
 .fav[aria-pressed='true'] {
   color: #15965f;
+}
+.details {
+  flex-basis: 100%;
+  margin: 0;
+  padding-left: 28px;
+  font-size: 13px;
+  color: #5b6b73;
+}
+
+.details-toggle {
+  background: none;
+  border: none;
+  padding: 4px 6px;
+  color: #0e3441;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.details-toggle:focus-visible {
+  outline: 3px solid #0e3441;
+  outline-offset: 2px;
 }
