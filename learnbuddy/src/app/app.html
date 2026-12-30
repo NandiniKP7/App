@@ -158,14 +158,14 @@
           <span class="tile-num">{{ inProgressCount() }}</span>
           <span class="tile-label">In Progress</span>
         </div>
-        <div class =tile>
+        <div class="tile">
           <!-- UI: tile 3, "Not Started" number -->
           <span class="tile-num">{{ notStartedCount() }}</span>
           <span class="tile-label">Not Started</span>
         </div>
-        <div class =tile>
+        <div class="tile">
           <!-- UI: tile 4, "Done" percent, with the green progress bar below it -->
-          <span class="tile-num">{{ percentDone()}}%</span>
+          <span class="tile-num">{{ percentDone() }}%</span>
           <span class="tile-label">Done</span>
           <div
             class="bar"
@@ -205,12 +205,38 @@
       <p>Selected: {{ selectedName() }}</p>
       <!-- UI: button row 2 (the action bar), left to right: Start Lesson | Pause | Mark complete | Remove Selected | Add topic | Hide done topics -->
       <div class="topic-tools">
-        <button class="btn-outline" [disabled]="selectedTopicStartLessonStatus()" (click)="startLesson()">Start Lesson</button>
-        <button class="btn-outline" [disabled]="selectedTopicPauseLessonStatus()" (click)="pauseLesson()">Pause</button>
-        <button class="btn-outline" [disabled]="selectedTopicMarkCompleteStatus()"(click)="markComplete()">Mark complete</button>
-        <button class="btn-outline" [disabled]="selectedTopicRemoveStatus()" (click)="removeSelected()">Remove Selected</button>
+        <button
+          class="btn-outline"
+          [disabled]="selectedTopicStartLessonStatus()"
+          (click)="startLesson()"
+        >
+          Start Lesson
+        </button>
+        <button
+          class="btn-outline"
+          [disabled]="selectedTopicPauseLessonStatus()"
+          (click)="pauseLesson()"
+        >
+          Pause
+        </button>
+        <button
+          class="btn-outline"
+          [disabled]="selectedTopicMarkCompleteStatus()"
+          (click)="markComplete()"
+        >
+          Mark complete
+        </button>
+        <button
+          class="btn-outline"
+          [disabled]="selectedTopicRemoveStatus()"
+          (click)="removeSelected()"
+        >
+          Remove Selected
+        </button>
         <button class="btn-outline spaced" (click)="addTopic()">Add topic</button>
-        <button class="btn-outline" [attr.aria-pressed]="isHiding()" (click)="hideDoneTopics()">Hide done topics</button>
+        <button class="btn-outline" [attr.aria-pressed]="isHiding()" (click)="hideDoneTopics()">
+          Hide done topics
+        </button>
       </div>
       <!-- UI: the list of topic rows, one <li> per topic -->
       <ul class="topic-list">
@@ -255,10 +281,10 @@
         @if (topicsList().length <= 0) {
           <li class="topic-empty">No topics</li>
         }
-      
       </ul>
       <!-- UI: the grey line at the very bottom: "Last action: ..." -->
       <p class="action-line">Last action: {{ lastAction }} · Actions so far: {{ actionCount() }}</p>
+      <p class="tabTitle">Tab title now: <code>{{ tabTitle() }}</code></p>
     </section>
   </main>
 </div>

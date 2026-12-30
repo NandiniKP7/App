@@ -204,8 +204,20 @@
 /* Row with Clear list, Restore list, Reverse order */
 .topic-tools {
   display: flex;
+  flex-wrap: wrap; /* buttons drop to the next line on a narrow screen */
   gap: 8px; /* space between the buttons */
   margin-bottom: 12px;
+}
+
+/* "Add topic": pushes itself and everything after it to the right edge */
+.topic-tools .spaced {
+  margin-left: auto;
+}
+
+/* A toggle button that is switched on (Hide done topics): filled green */
+.btn-outline[aria-pressed='true'] {
+  background: #15965f;
+  color: #ffffff;
 }
 
 /* The list: no bullets, no indent, rows stacked with a gap */
@@ -355,4 +367,17 @@ div.tile {
 .tile-label {
   font-size: 14px;
   color: #5b6b73;
+}
+.tabTitle {
+  margin: 12px 0 0;
+  padding: 6px 10px;
+  border: 1px dashed #d9e3e5; /* dashed = developer-only line */
+  border-radius: 6px;
+  font-size: 12px;
+  color: #5b6b73;
+}
+
+.tabTitle code {
+  font-family: Consolas, monospace;
+  color: #10243a;
 }

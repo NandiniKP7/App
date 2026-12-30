@@ -1,8 +1,27 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, effect, signal } from '@angular/core';
 import { Sidebar } from './sidebar/sidebar';
 import { FormsModule } from '@angular/forms';
 import { STARTER_TOPICS, Topic } from './topics';
 import { TopicCard } from './topic-card/topic-card';
+
+// UI: the name of the browser storage slot that holds the starred topic ids
+const FAVORITES_KEY = 'learnbuddy.favorites';
+
+// UI: reads the saved stars when the page opens; gives [] if nothing is saved or the text is broken
+function loadFavorites(): number[] {
+  try {
+    const raw = localStorage.getItem(FAVORITES_KEY);
+    const parsed: unknown = raw === null ? [] : JSON.parse(raw);
+    if (!Array.isArray(parsed)) {
+      return [];
+    }
+    return parsed.filter(
+      (x): x is number => typeof x === 'number' && STARTER_TOPICS.some((t) => t.id === x),
+    );
+  } catch {
+    return [];
+  }
+}
 
 @Component({
   imports: [Sidebar, FormsModule, TopicCard],
@@ -147,7 +166,7 @@ export class App {
     this.topicsList.update((list) => [...list].sort((a, b) => a.minutes - b.minutes));
   }
   // UI: which rows have a filled star, and the "N Favorites" count
-  favoriteIds = signal<number[]>([]);
+  favoriteIds = signal<number[]>(loadFavorites());
   // UI: runs when the star on a row is clicked
   toggleFavorite(id: number) {
     const topic = this.topicsList().find((t) => t.id === id);
@@ -246,13 +265,29 @@ export class App {
     this.lastAction = 'Added:' + topic.title;
     this.actionCount.update((n) => n + 1);
   }
-  isHiding=signal<boolean>(false)
+  isHiding = signal<boolean>(false);
   // UI: the rows shown in the list: all topics, or only the not-done ones when Hide done topics is on
   visibleTopics = computed(() =>
     this.isHiding() ? this.topicsList().filter((t) => t.status !== 'done') : this.topicsList(),
   );
   hideDoneTopics() {
-    this.topicsList().filter((t)=>t.status!=="done")
-    this.isHiding.update((hidden) => !hidden)
+    this.topicsList().filter((t) => t.status !== 'done');
+    this.isHiding.update((hidden) => !hidden);
+  }
+  tabTitle = computed(() => this.title + ' . ' + this.percentDone() + '% done');
+  // UI: the browser tab text: copies tabTitle to the tab (effect 1)
+  constructor() {
+    effect(() => {
+      document.title = this.tabTitle();
+    });
+    effect(()=>console.log("Selected topic now:"+ this.selectedName()))
+    // UI: saves the starred ids to the browser every time a star changes (effect 3)
+    effect(() => {
+      try {
+        localStorage.setItem(FAVORITES_KEY, JSON.stringify(this.favoriteIds()));
+      } catch {
+        // storage can be blocked; the app still works without saving
+      }
+    });
   }
 }
