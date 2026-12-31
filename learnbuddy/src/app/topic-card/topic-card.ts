@@ -1,7 +1,8 @@
 import { Component, computed, input, numberAttribute, output, signal } from '@angular/core';
-
-export function tidy(value: string): string {
-  return value.trim().toLowerCase();
+import { Topic, TopicLevel, TopicStatus } from '../topic.model';
+export function tidy(value: string): TopicStatus | 'unknown' {
+  const clean = value.trim().toLowerCase();
+  return clean === 'todo' || clean === 'in-progress' || clean === 'done' ? clean : 'unknown';
 }
 @Component({
   imports: [],
@@ -12,9 +13,9 @@ export function tidy(value: string): string {
 export class TopicCard {
   name = input.required<string>();
   topicId = input.required<number>();
-  status = input('todo', { transform: tidy });
+  status = input<TopicStatus | 'unknown', string>('todo', { transform: tidy });
   minutes = input(0, { transform: numberAttribute });
-  difficulty = input('Easy', { alias: 'level' });
+  difficulty = input<TopicLevel>('Easy', { alias: 'level' });
   started = output<number>();
   completed = output<number>();
   reviwed = output<number>();
@@ -31,6 +32,15 @@ export class TopicCard {
   });
   detail = computed(() => {
     const m = this.minutes();
-    return m > 0 ? 'About ' + m + ' minutes at ' + this.difficulty() + ' level.' : 'No time estimate yet.';
+    if (this.note() !== undefined) {
+      return m > 0
+        ? 'About ' + m + ' minutes at ' + this.difficulty() + ' level.' + 'Note:' + this.note()
+        : 'No time estimate yet.';
+    } else {
+      return m > 0
+        ? 'About ' + m + ' minutes at ' + this.difficulty() + ' level.'
+        : 'No time estimate yet.';
+    }
   });
+  note = input<string>();
 }

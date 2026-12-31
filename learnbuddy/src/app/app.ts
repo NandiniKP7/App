@@ -1,7 +1,8 @@
 import { Component, computed, effect, signal } from '@angular/core';
 import { Sidebar } from './sidebar/sidebar';
 import { FormsModule } from '@angular/forms';
-import { STARTER_TOPICS, Topic } from './topics';
+import { STARTER_TOPICS} from './topics';
+import { Topic } from "./topic.model";
 import { TopicCard } from './topic-card/topic-card';
 
 // UI: the name of the browser storage slot that holds the starred topic ids

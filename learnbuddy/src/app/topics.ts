@@ -1,16 +1,10 @@
-export interface Topic {
-  id: number;
-  title: string;
-  status: string;
-  minutes: number;
-  level: string;
-}
+import { Topic } from "./topic.model";
 
 export const STARTER_TOPICS: Topic[] = [
   { id: 1, title: "Day 01: Create the App", status: 'done', minutes: 60, level: 'Easy' },
-  { id: 2, title: "Day 02: The App Shell", status: 'done', minutes: 70, level: 'Easy' },
+  { id: 2, title: "Day 02: The App Shell", status: 'done', minutes: 70, level: 'Easy', note: 'Compare it with your Day 02 notes.' },
   { id: 3, title: "Day 03: Text from Code", status: 'done', minutes: 65, level: 'Easy' },
-  { id: 4, title: "Day 04: Your First Extra Component", status: 'done', minutes: 70, level: 'Easy' },
+  { id: 4, title: "Day 04: Your First Extra Component", status: 'done', minutes: 70, level: 'Easy', note: 'Good one to review before Day 22.' },
   { id: 5, title: "Day 05: Components Have Their Own Data and Their Own Styles", status: 'done', minutes: 70, level: 'Easy' },
   { id: 6, title: "Day 06: Binding to Properties", status: 'done', minutes: 75, level: 'Easy' },
   { id: 7, title: "Day 07: Images, States and Accessibility", status: 'done', minutes: 75, level: 'Easy' },
@@ -19,7 +13,7 @@ export const STARTER_TOPICS: Topic[] = [
   { id: 10, title: "Day 10: Lists and Decisions in the Template", status: 'done', minutes: 85, level: 'Medium' },
   { id: 11, title: "Day 11: Where Am I in the Loop?", status: 'done', minutes: 80, level: 'Easy' },
   { id: 12, title: "Day 12: Your Second Component, and Handing It Data", status: 'done', minutes: 85, level: 'Medium' },
-  { id: 13, title: "Day 13: Inputs With Rules", status: 'DONE', minutes: 85, level: 'Medium' },
+  { id: 13, title: "Day 13: Inputs With Rules", status: 'done', minutes: 85, level: 'Medium' },
   { id: 14, title: "Day 14: The Card Talks Back", status: 'done', minutes: 85, level: 'Medium' },
   { id: 15, title: "Day 15: State That Tells Angular It Changed", status: 'done', minutes: 85, level: 'Medium' },
   { id: 16, title: "Day 16: Changing Lists and Objects Safely", status: 'done', minutes: 90, level: 'Medium' },

@@ -266,6 +266,7 @@
               (completed)="completeAction($event)"
               (favoriteToggled)="toggleFavorite($event)"
               [isFavorite]="this.favoriteIds().includes(topic.id) ? true : false"
+              [note]="topic.note"
             />
             <!-- UI: the small tag at the right end of the row: OnlyTopic / First / Last -->
             @if (first && last) {
