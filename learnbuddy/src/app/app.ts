@@ -5,6 +5,7 @@ import { STARTER_TOPICS} from './topics';
 import { Topic } from "./topic.model";
 import { SubTopicToggle } from "./subtopic.model";
 import { TopicCard } from './topic-card/topic-card';
+import { DatePipe, LowerCasePipe, TitleCasePipe, UpperCasePipe, } from '@angular/common';
 
 // UI: the name of the browser storage slot that holds the starred topic ids
 const FAVORITES_KEY = 'learnbuddy.favorites';
@@ -26,7 +27,7 @@ function loadFavorites(): number[] {
 }
 
 @Component({
-  imports: [Sidebar, FormsModule, TopicCard],
+  imports: [Sidebar, FormsModule, TopicCard, DatePipe, UpperCasePipe,LowerCasePipe,TitleCasePipe],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -36,7 +37,8 @@ export class App {
   title = '❖ LearnBuddy';
   tagline = 'Learn · Practice · Improve';
   learnerName = 'Nandini';
-  todayLabel = 'Monday, 14 December 2026';
+  today = new Date();
+  lastStudied: Date | null = new Date(this.today.getFullYear(), this.today.getMonth(), this.today.getDate() - 1, 18, 30);
   // UI: hero "Selected track" badge, the green border on the Angular / TypeScript card, and the "Selected:" line under the cards
   selectedTrack = signal<string>('Angular');
   // UI hero card: "6 of 76 sessions done" and "70 sessions left"

@@ -7,7 +7,9 @@
     <!-- hero: the teal card -->
     <div class="hero">
       <header>
-        <span class="hero-date">{{ todayLabel }}</span>
+        <span class="hero-date">
+          <time [attr.datetime]="today | date: 'yyyy-MM-dd'">{{ today | date: 'EEEE, d MMMM y' }}</time>
+        </span>
         <h1>{{ title }}</h1>
         <p>{{ tagline }}</p>
       </header>
@@ -19,8 +21,16 @@
         Selected track:<span class="hero-track-badge">{{ selectedTrack() }}</span>
       </p>
       <p>{{ sessionsDone }} of {{ sessionsTotal }} sessions done</p>
+      <p>
+        Last studied:
+        @if (lastStudied) {
+          {{ lastStudied | date: 'EEEE,d MMM, h:mm a' }}
+        } @else {
+          not yet
+        }
+      </p>
       <p>{{ sessionsTotal - sessionsDone }} sessions left</p>
-      <p>Name in captials:{{ learnerName.toUpperCase() }} ({{ learnerName.length }} letters)</p>
+      <p>Name in captials:{{ learnerName | uppercase }} ({{ learnerName.length }} letters)</p>
 
       <ul>
         <li>HTML</li>
@@ -48,7 +58,9 @@
         />
         <button type="button" class="btn-outline" (click)="clearText()">Reset</button>
       </div>
-      <p>{{ searchLine }}</p>
+      <p>
+        {{ searchText === '' ? 'Type to search' : 'Searching for: ' + (searchText | lowercase) }}
+      </p>
 
       <div class="cards">
         <!-- Angular card.
@@ -207,7 +219,7 @@
         }}
       </p>
       <!-- UI: the line "Selected: <topic title>" above the second button row -->
-      <p>Selected: {{ selectedName() }}</p>
+      <p>Selected: {{ selectedName()|titlecase }}</p>
       <!-- UI: button row 2 (the action bar), left to right: Start Lesson | Pause | Mark complete | Remove Selected | Add topic | Hide done topics -->
       <div class="topic-tools">
         <button
@@ -292,7 +304,9 @@
       </ul>
       <!-- UI: the grey line at the very bottom: "Last action: ..." -->
       <p class="action-line">Last action: {{ lastAction }} · Actions so far: {{ actionCount() }}</p>
-      <p class="tabTitle">Tab title now: <code>{{ tabTitle() }}</code></p>
+      <p class="tabTitle">
+        Tab title now: <code>{{ tabTitle() }}</code>
+      </p>
     </section>
   </main>
 </div>
