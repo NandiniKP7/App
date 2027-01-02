@@ -199,7 +199,12 @@
       <!-- UI: the grey count line: "N Topics: N Favorites" -->
       <p>
         {{ topicsList().length }} Topics: {{ favoriteIds().length }}
-        {{ favoriteIds().length === 1 ? 'Favorite' : 'Favorites' }}
+        {{ favoriteIds().length === 1 ? 'Favorite' : 'Favorites' }} ·
+        {{
+          subtopicsTotal() === 0
+            ? 'no subtopics'
+            : subtopicsDone() + ' of ' + subtopicsTotal() + ' subtopics done'
+        }}
       </p>
       <!-- UI: the line "Selected: <topic title>" above the second button row -->
       <p>Selected: {{ selectedName() }}</p>
@@ -267,6 +272,8 @@
               (favoriteToggled)="toggleFavorite($event)"
               [isFavorite]="this.favoriteIds().includes(topic.id) ? true : false"
               [note]="topic.note"
+              [subtopics]="topic.subtopics"
+              (subtopicToggled)="toggleSubtopic($event)"
             />
             <!-- UI: the small tag at the right end of the row: OnlyTopic / First / Last -->
             @if (first && last) {

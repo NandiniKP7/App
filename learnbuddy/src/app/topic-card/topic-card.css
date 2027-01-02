@@ -114,3 +114,38 @@
   outline: 3px solid #0e3441;
   outline-offset: 2px;
 }
+
+.subtopics {
+  flex-basis: 100%;
+  padding-left: 28px;
+}
+
+.subline {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #10243a;
+}
+
+.sub-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sub-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #10243a;
+  cursor: pointer;
+}
+
+.sub-item .done {
+  color: #5b6b73;
+  text-decoration: line-through;
+}

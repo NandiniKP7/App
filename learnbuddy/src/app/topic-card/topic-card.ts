@@ -1,5 +1,6 @@
 import { Component, computed, input, numberAttribute, output, signal } from '@angular/core';
 import { Topic, TopicLevel, TopicStatus } from '../topic.model';
+import { SubTopic,SubTopicToggle } from '../subtopic.model';
 export function tidy(value: string): TopicStatus | 'unknown' {
   const clean = value.trim().toLowerCase();
   return clean === 'todo' || clean === 'in-progress' || clean === 'done' ? clean : 'unknown';
@@ -22,6 +23,15 @@ export class TopicCard {
   isFavorite = input<boolean>(false);
   favoriteToggled = output<number>();
   details = signal<boolean>(false);
+  subtopics=input<SubTopic[]>([]);
+  subtopicLine = computed(() => {
+    const list = this.subtopics();
+    if (list.length === 0) {
+      return 'No subtopics yet.';
+    }
+    const done = list.filter((s) => s.done).length;
+    return done + ' of ' + list.length + ' subtopics done';
+  });
   detailsVisible(id: number) {
     id = this.topicId();
     this.details.set(!this.details());
@@ -43,4 +53,8 @@ export class TopicCard {
     }
   });
   note = input<string>();
+  subtopicToggled = output<SubTopicToggle>();
+  toggleSubtopic(subtopicId: number) {
+    this.subtopicToggled.emit({ topicId: this.topicId(), subtopicId });
+  }
 }

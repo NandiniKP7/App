@@ -3,6 +3,7 @@ import { Sidebar } from './sidebar/sidebar';
 import { FormsModule } from '@angular/forms';
 import { STARTER_TOPICS} from './topics';
 import { Topic } from "./topic.model";
+import { SubTopicToggle } from "./subtopic.model";
 import { TopicCard } from './topic-card/topic-card';
 
 // UI: the name of the browser storage slot that holds the starred topic ids
@@ -168,6 +169,24 @@ export class App {
   }
   // UI: which rows have a filled star, and the "N Favorites" count
   favoriteIds = signal<number[]>(loadFavorites());
+  // UI: ticking a subtopic box. Copies every level on the path: list, topic, subtopics, subtopic
+  toggleSubtopic(event: SubTopicToggle) {
+    this.topicsList.update((list) =>
+      list.map((t) =>
+        t.id !== event.topicId
+          ? t
+          : {
+              ...t,
+              subtopics: t.subtopics.map((s) =>
+                s.id === event.subtopicId ? { ...s, done: !s.done } : s,
+              ),
+            },
+      ),
+    );
+    const topic = this.topicsList().find((t) => t.id === event.topicId);
+    this.lastAction = 'Subtopic changed: ' + (topic ? topic.title : 'Unknown Topic' + event.topicId);
+    this.actionCount.update((n) => n + 1);
+  }
   // UI: runs when the star on a row is clicked
   toggleFavorite(id: number) {
     const topic = this.topicsList().find((t) => t.id === id);
@@ -260,6 +279,7 @@ export class App {
       status: 'todo',
       minutes: 30,
       level: 'Easy',
+      subtopics: [],
     };
     this.topicsList.update((list) => [...list, topic]);
     this.selectedId.set(nextId);
@@ -291,4 +311,12 @@ export class App {
       }
     });
   }
+  subtopicsTotal=computed(()=>{
+    const list =this.topicsList()
+    return list.reduce((n, t) => n + t.subtopics.length, 0);
+  })
+  subtopicsDone=computed(()=>{
+    const list=this.topicsList()
+    return list.reduce((n, t) => n + t.subtopics.filter((s) => s.done).length, 0);
+  })
 }

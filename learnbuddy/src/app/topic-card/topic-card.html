@@ -66,4 +66,19 @@
 </button>
 @if (details()) {
   <p class="details">{{ detail() }}</p>
+  <div class="subtopics">
+    <p class="subline">{{ subtopicLine() }}</p>
+    @if (subtopics().length > 0) {
+      <ul class="sub-list">
+        @for (subtopic of subtopics(); track subtopic.id) {
+          <li>
+            <label class="sub-item">
+              <input type="checkbox" [checked]="subtopic.done" (change)="toggleSubtopic(subtopic.id)" />
+              <span [class.done]="subtopic.done">{{ subtopic.title }}</span>
+            </label>
+          </li>
+        }
+      </ul>
+    }
+  </div>
 }
